@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="TAXILA School Entrance Examination — Register for Classes VI–X. Pay securely via PhonePe. WhatsApp confirmation sent instantly."/>
+  <meta name="theme-color" content="#1E40AF"/>
+  <title>Entrance Exam Registration — TAXILA School</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── EXAM PAGE DESIGN SYSTEM ──────────────────────── */
+
+    /* Hero redesign */
+    .exam-hero {
+      margin-top: 68px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1D4ED8 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+    .exam-hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .exam-hero-orb1 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96,165,250,.18) 0%, transparent 70%);
+      right: -100px; top: -150px;
+      pointer-events: none;
+    }
+    .exam-hero-orb2 {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,.12) 0%, transparent 70%);
+      left: 5%; bottom: -80px;
+      pointer-events: none;
+    }
+    .exam-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 52px 5% 56px;
+      width: 100%;
+    }
+    .exam-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 24px;
+      font-size: .78rem;
+      color: rgba(255,255,255,.5);
+    }
+    .exam-breadcrumb a { color: rgba(255,255,255,.5); transition: color .2s; }
+    .exam-breadcrumb a:hover { color: rgba(255,255,255,.9); }
+    .exam-breadcrumb svg { width: 12px; height: 12px; }
+
+    .exam-hero-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .exam-hero-left {}
+    .exam-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.85);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .exam-hero-tag .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      animation: pulse-dot 1.8s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.7); }
+    }
+    .exam-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      margin-bottom: 14px;
+    }
+    .exam-hero h1 span { color: #60A5FA; }
+    .exam-hero-desc {
+      font-size: .95rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .exam-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .exam-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.85);
+      font-size: .74rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .exam-hero-pill svg { width: 12px; height: 12px; }
+
+    .exam-hero-right {}
+    .exam-hero-stat-box {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 20px;
+      padding: 24px 28px;
+      backdrop-filter: blur(12px);
+      min-width: 200px;
+      text-align: center;
+    }
+    .ehsb-count {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .ehsb-count span { color: #F59E0B; }
+    .ehsb-label { font-size: .78rem; color: rgba(255,255,255,.65); margin-bottom: 16px; }
+    .ehsb-bar-wrap {
+      background: rgba(255,255,255,.15);
+      border-radius: 999px;
+      height: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .ehsb-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B, #EF4444);
+      border-radius: 999px;
+      width: 72%;
+      animation: bar-grow 1.2s ease-out;
+    }
+    @keyframes bar-grow { from { width: 0; } }
+    .ehsb-sub { font-size: .7rem; color: rgba(255,255,255,.5); }
+
+    /* Stat strip below hero */
+    .exam-stat-strip {
+      background: rgba(255,255,255,.05);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 0 5%;
+      position: relative;
+      z-index: 2;
+    }
+    .exam-stat-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .ess-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px 14px 0;
+      margin-right: 24px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.75);
+      font-size: .82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ess-item:last-child { border-right: none; }
+    .ess-item svg { width: 14px; height: 14px; opacity: .65; flex-shrink: 0; }
+    .ess-item strong { color: #fff; }
+
+    /* ── STEP INDICATOR (redesigned) ─────────────────── */
+    .step-flow {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px 28px;
+      box-shadow: 0 4px 24px rgba(30,64,175,.08), 0 1px 4px rgba(0,0,0,.06);
+      border: 1.5px solid #E2E8F0;
+      margin-bottom: 28px;
+      gap: 0;
+    }
+    .sf-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .sf-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: .88rem;
+      flex-shrink: 0;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+    .sf-circle.pending {
+      background: #F1F5F9;
+      color: #94A3B8;
+      border: 2px solid #E2E8F0;
+    }
+    .sf-circle.active {
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(30,64,175,.35);
+    }
+    .sf-circle.active::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(59,130,246,.3);
+      animation: ring-pulse 2s infinite;
+    }
+    @keyframes ring-pulse {
+      0%, 100% { transform: scale(1); opacity: .8; }
+      50% { transform: scale(1.15); opacity: 0; }
+    }
+    .sf-circle.done {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(5,150,105,.3);
+    }
+    .sf-circle.done::before { content: '✓'; font-size: .9rem; }
+    .sf-info { line-height: 1.2; }
+    .sf-label { font-size: .62rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; }
+    .sf-name  { font-size: .84rem; font-weight: 700; color: #334155; }
+    .sf-name.active { color: #1E3A8A; }
+    .sf-conn {
+      flex: 1;
+      height: 2px;
+      background: #E2E8F0;
+      border-radius: 2px;
+      margin: 0 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sf-conn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #059669, #10B981);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .6s ease;
+    }
+    .sf-conn.done::after { transform: scaleX(1); }
+
+    /* ── DETAIL BLOCKS (enhanced) ─────────────────────── */
+    .eblock {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 32px;
+      border: 1.5px solid #E2E8F0;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      transition: box-shadow .25s;
+    }
+    .eblock:hover { box-shadow: 0 8px 28px rgba(30,64,175,.1); }
+    .eblock-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #F1F5F9;
+    }
+    .eblock-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(30,64,175,.3);
+    }
+    .eblock-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; }
+    .eblock-title-group {}
+    .eblock-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 800; color: #0F172A; }
+    .eblock-subtitle { font-size: .76rem; color: #64748B; margin-top: 2px; }
+
+    /* Info grid redesign */
+    .info-grid-v2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .igv2-item {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all .2s;
+    }
+    .igv2-item:hover { border-color: #BFDBFE; background: #EFF6FF; }
+    .igv2-label {
+      font-size: .64rem;
+      font-weight: 800;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .igv2-label svg { width: 11px; height: 11px; }
+    .igv2-val { font-size: .9rem; font-weight: 700; color: #0F172A; }
+    .igv2-val.accent { color: #1E3A8A; }
+    .igv2-val.green  { color: #059669; }
+
+    /* Schedule table redesign */
+    .sched-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: .84rem;
+    }
+    .sched-table thead tr {
+      background: #F8FAFC;
+    }
+    .sched-table th {
+      padding: 11px 14px;
+      font-size: .68rem;
+      font-weight: 800;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: left;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .sched-table th:first-child { border-radius: 10px 0 0 0; }
+    .sched-table th:last-child  { border-radius: 0 10px 0 0; }
+    .sched-table td {
+      padding: 13px 14px;
+      color: #334155;
+      border-bottom: 1px solid #F1F5F9;
+      transition: background .15s;
+    }
+    .sched-table tbody tr:hover td { background: #F8FAFC; }
+    .sched-table td:first-child { font-weight: 800; color: #0F172A; }
+    .sched-table tr:last-child td { border-bottom: none; }
+
+    .pill-open  { display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:.68rem;font-weight:800;background:#ECFDF5;color:#059669;border:1px solid #86EFAC; }
+    .pill-soon  { display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:.68rem;font-weight:800;background:#FFFBEB;color:#D97706;border:1px solid #FCD34D; }
+    .pill-dot   { width:5px;height:5px;border-radius:50%;background:currentColor; }
+
+    /* Subject cards redesign */
+    .subj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .subj-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all .2s;
+    }
+    .subj-card:hover { border-color: #BFDBFE; background: #EFF6FF; }
+    .subj-left { display: flex; align-items: center; gap: 10px; }
+    .subj-emoji { font-size: 1.3rem; }
+    .subj-name { font-size: .86rem; font-weight: 700; color: #0F172A; }
+    .subj-marks-badge {
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .mark-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .mark-card {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .mark-card.pos { background: #ECFDF5; border-color: #86EFAC; }
+    .mark-card.neg { background: #FEF2F2; border-color: #FECACA; }
+    .mark-card .mv { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.6rem; font-weight: 900; line-height: 1; margin-bottom: 4px; color: #1E3A8A; }
+    .mark-card.pos .mv { color: #059669; }
+    .mark-card.neg .mv { color: #DC2626; }
+    .mark-card .ml { font-size: .68rem; font-weight: 700; color: #64748B; }
+
+    /* Eligibility list redesign */
+    .elig-v2 { display: flex; flex-direction: column; gap: 12px; }
+    .elig-v2-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      transition: all .2s;
+    }
+    .elig-v2-item:hover { border-color: #BFDBFE; background: #EFF6FF; }
+    .elig-v2-icon {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .elig-v2-icon svg { width: 15px; height: 15px; stroke: #fff; fill: none; }
+    .elig-v2-text { font-size: .86rem; color: #334155; line-height: 1.65; }
+
+    /* Timeline redesign */
+    .tl-v2 { position: relative; padding-left: 36px; }
+    .tl-v2::before {
+      content: '';
+      position: absolute;
+      left: 13px; top: 8px; bottom: 4px;
+      width: 2px;
+      background: linear-gradient(180deg, #3B82F6, #E2E8F0);
+    }
+    .tl-v2-item { position: relative; padding-bottom: 24px; }
+    .tl-v2-item:last-child { padding-bottom: 0; }
+    .tl-v2-dot {
+      position: absolute;
+      left: -25px; top: 4px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #3B82F6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+    }
+    .tl-v2-date { font-size: .68rem; font-weight: 800; color: #1E3A8A; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 3px; }
+    .tl-v2-title { font-size: .9rem; font-weight: 800; color: #0F172A; margin-bottom: 3px; }
+    .tl-v2-desc  { font-size: .8rem; color: #64748B; line-height: 1.65; }
+
+    /* Lock redesign */
+    .lock-v2 { position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+    .lock-v2-content { filter: blur(6px); pointer-events: none; user-select: none; }
+    .lock-v2-shield {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(248,250,252,.92);
+      backdrop-filter: blur(4px);
+      border: 2px dashed #93C5FD;
+      border-radius: 20px;
+    }
+    .lock-v2-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(30,64,175,.3);
+    }
+    .lock-v2-icon svg { width: 24px; height: 24px; stroke: #fff; fill: none; }
+    .lock-v2-msg {
+      text-align: center;
+    }
+    .lock-v2-msg strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; font-weight: 800; color: #1E3A8A; margin-bottom: 4px; }
+    .lock-v2-msg span { font-size: .78rem; color: #64748B; }
+    .lock-v2-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 22px;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      color: #fff;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all .2s;
+    }
+    .lock-v2-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,64,175,.4); }
+
+    /* ── PAYMENT CARD (complete redesign) ─────────────── */
+    .pay-card-v2 {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px -8px rgba(30,64,175,.18), 0 4px 12px rgba(0,0,0,.06);
+      border: 1.5px solid #E2E8F0;
+      position: sticky;
+      top: 86px;
+    }
+
+    /* Card header */
+    .pcv2-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1D4ED8 100%);
+      padding: 28px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pcv2-header-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .pcv2-header-orb {
+      position: absolute;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96,165,250,.2) 0%, transparent 70%);
+      right: -40px; top: -40px;
+    }
+    .pcv2-hinner { position: relative; z-index: 2; }
+    .pcv2-hbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.85);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .pcv2-hbadge .hb-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ADE80; }
+    .pcv2-htitle { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .pcv2-hdesc { font-size: .8rem; color: rgba(255,255,255,.65); }
+
+    /* Seat counter inside card */
+    .pcv2-seat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .pcv2-seat-bar-wrap {
+      flex: 1;
+      background: rgba(255,255,255,.15);
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pcv2-seat-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B, #EF4444);
+      border-radius: 999px;
+      width: 72%;
+    }
+    .pcv2-seat-text { font-size: .72rem; color: rgba(255,255,255,.75); white-space: nowrap; }
+    .pcv2-seat-text strong { color: #fff; }
+
+    /* Card body */
+    .pcv2-body { padding: 24px 26px; }
+
+    /* Fee breakdown redesign */
+    .pcv2-fee-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .pcv2-fee-title {
+      font-size: .68rem;
+      font-weight: 800;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 14px;
+    }
+    .pcv2-fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: .84rem;
+      color: #64748B;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .pcv2-fee-row:last-child { border-bottom: none; }
+    .pcv2-fee-row.total {
+      border-top: 2px solid #E2E8F0;
+      border-bottom: none;
+      margin-top: 6px;
+      padding-top: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #0F172A;
+    }
+    .pcv2-fee-row.total span:last-child { color: #1E3A8A; font-size: 1.2rem; }
+    .pcv2-fee-row.savings { color: #059669; font-weight: 700; font-size: .78rem; }
+    .pcv2-fee-row .strike { text-decoration: line-through; color: #94A3B8; font-size: .78rem; margin-right: 6px; }
+
+    /* Payment method tabs */
+    .pcv2-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pcv2-method-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 6px;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #64748B;
+      font-family: 'Inter', sans-serif;
+    }
+    .pcv2-method-btn:hover,
+    .pcv2-method-btn.selected {
+      border-color: #3B82F6;
+      background: #EFF6FF;
+      color: #1E3A8A;
+    }
+    .pcv2-method-icon { font-size: 1.4rem; }
+
+    /* PhonePe pay button */
+    .pcv2-pay-btn {
+      width: 100%;
+      padding: 17px 20px;
+      background: linear-gradient(135deg, #5A0B8C, #7C3AED);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      box-shadow: 0 6px 24px rgba(90,11,140,.4);
+      letter-spacing: .2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pcv2-pay-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent);
+    }
+    .pcv2-pay-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(90,11,140,.55); }
+    .pcv2-pay-btn:active { transform: translateY(0); }
+    .pcv2-pay-icon {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pcv2-pay-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .pcv2-pay-text .pt-main { font-size: .95rem; line-height: 1.2; }
+    .pcv2-pay-text .pt-sub  { font-size: .68rem; opacity: .75; font-weight: 600; }
+
+    /* Trust row */
+    .pcv2-trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .pcv2-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .68rem;
+      font-weight: 600;
+      color: #64748B;
+    }
+    .pcv2-trust-item svg { width: 12px; height: 12px; color: #059669; }
+
+    /* Success banner */
+    .pcv2-success {
+      display: none;
+      background: #ECFDF5;
+      border: 1.5px solid #86EFAC;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .pcv2-success.show { display: block; }
+    .pcv2-success .s-icon { font-size: 2.4rem; margin-bottom: 8px; }
+    .pcv2-success h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 900; color: #059669; margin-bottom: 5px; }
+    .pcv2-success p { font-size: .8rem; color: #166534; line-height: 1.65; }
+    .pcv2-txn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #D1FAE5;
+      border: 1px solid #86EFAC;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: .76rem;
+      font-weight: 800;
+      color: #065F46;
+      margin-top: 10px;
+    }
+
+    /* Registration form */
+    .pcv2-form { display: none; }
+    .pcv2-form.show { display: block; }
+    .pcv2-form-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: .82rem;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+    .pcv2-form-head svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* WA sending/sent */
+    .pcv2-sending { display: none; text-align: center; padding: 28px 20px; }
+    .pcv2-sending.show { display: block; }
+    .pcv2-sending-ring {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 3px solid #DCFCE7;
+      border-top-color: #22C55E;
+      animation: spin .85s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pcv2-sending p { font-size: .88rem; font-weight: 600; color: #334155; }
+
+    .pcv2-sent { display: none; }
+    .pcv2-sent.show { display: block; }
+    .pcv2-sent-inner {
+      background: #ECFDF5;
+      border: 1.5px solid #86EFAC;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .pcv2-sent-icon { font-size: 3rem; margin-bottom: 10px; }
+    .pcv2-sent-inner h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 900; color: #059669; margin-bottom: 10px; }
+    .pcv2-sent-inner p { font-size: .82rem; color: #166534; line-height: 1.8; }
+    .pcv2-sent-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .pcv2-sent-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #D1FAE5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #065F46;
+      text-align: left;
+    }
+    .pcv2-sent-step .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── RULES BLOCK (above pay button, inside card) ── */
+    .pcv2-rules {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin: 14px 0 14px;
+    }
+    .pcv2-rules-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .76rem;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+    .pcv2-rules-head svg { width: 14px; height: 14px; stroke: #F59E0B; flex-shrink: 0; }
+    .pcv2-rules-list {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .pcv2-rules-list li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: .74rem; color: #78350F; line-height: 1.6;
+    }
+    .pcv2-rules-list li::before {
+      content: '•';
+      color: #F59E0B;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: -1px;
+    }
+
+    /* Important notes redesign (kept for parental page compat) */
+    .imp-notes-v2 {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-top: 18px;
+    }
+    .impn-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .impn-icon {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .impn-icon svg { width: 15px; height: 15px; stroke: #fff; fill: none; }
+    .impn-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .88rem; font-weight: 800; color: #92400E; }
+    .impn-list { display: flex; flex-direction: column; gap: 9px; }
+    .impn-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .82rem;
+      color: #78350F;
+      line-height: 1.6;
+    }
+    .impn-dot { width: 6px; height: 6px; border-radius: 50%; background: #F59E0B; flex-shrink: 0; margin-top: 7px; }
+
+    /* ── SCREENSHOT UPLOAD SECTION ───────────────────── */
+    .su-section {
+      display: none;
+      margin-bottom: 4px;
+    }
+    .su-section.show { display: block; }
+
+    .su-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #FFF7ED;
+      border: 1.5px solid #FED7AA;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .su-head-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .su-head-icon svg { width: 15px; height: 15px; stroke: #fff; fill: none; }
+    .su-head-text strong { display: block; font-size: .82rem; font-weight: 800; color: #92400E; }
+    .su-head-text span   { font-size: .72rem; color: #B45309; }
+
+    .su-drop {
+      border: 2px dashed #93C5FD;
+      border-radius: 14px;
+      background: #F0F9FF;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+    }
+    .su-drop:hover,
+    .su-drop.drag-over {
+      border-color: #3B82F6;
+      background: #EFF6FF;
+    }
+    .su-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .su-drop-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 4px 14px rgba(30,64,175,.3);
+    }
+    .su-drop-icon svg { width: 24px; height: 24px; stroke: #fff; fill: none; }
+    .su-drop-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; font-weight: 800; color: #1E3A8A; margin-bottom: 5px; }
+    .su-drop-sub   { font-size: .76rem; color: #64748B; }
+    .su-drop-sub span { display: block; margin-top: 6px; font-size: .68rem; color: #94A3B8; }
+
+    .su-preview {
+      display: none;
+      border: 2px solid #86EFAC;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ECFDF5;
+      position: relative;
+    }
+    .su-preview.show { display: block; }
+    .su-preview img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      background: #fff;
+      display: block;
+    }
+    .su-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #ECFDF5;
+    }
+    .su-preview-ok {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: #059669;
+    }
+    .su-preview-ok svg { width: 14px; height: 14px; }
+    .su-preview-change {
+      font-size: .74rem;
+      font-weight: 700;
+      color: #1E3A8A;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: 'Inter', sans-serif;
+    }
+    .su-required-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #DC2626;
+      font-size: .68rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .su-continue-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all .25s;
+      box-shadow: 0 4px 16px rgba(5,150,105,.35);
+    }
+    .su-continue-btn:disabled {
+      background: #94A3B8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .su-continue-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(5,150,105,.45);
+    }
+    .su-continue-btn svg { width: 16px; height: 16px; }
+
+    /* ── DUAL WA CONFIRMATION ─────────────────────────── */
+    .pcv2-sent-inner .wa-confirm-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .wa-confirm-chip {
+      background: #D1FAE5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: .74rem;
+      font-weight: 700;
+      color: #065F46;
+      text-align: left;
+    }
+    .wa-confirm-chip span { display: block; font-size: .65rem; color: #6EE7B7; font-weight: 600; margin-bottom: 2px; }
+
+    /* Mobile sticky pay */
+    .sticky-pay-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 800;
+      background: #fff;
+      border-top: 1.5px solid #E2E8F0;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(0,0,0,.1);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .spb-price { line-height: 1.2; }
+    .spb-price .spb-orig { font-size: .72rem; color: #94A3B8; text-decoration: line-through; }
+    .spb-price .spb-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; font-weight: 900; color: #0F172A; }
+    .spb-btn {
+      flex: 1;
+      max-width: 260px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #5A0B8C, #7C3AED);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(90,11,140,.4);
+    }
+
+    /* ── PAGE LAYOUT OVERRIDES — wider, edge-to-edge ── */
+    .page-layout {
+      max-width: 1520px !important;
+      padding: 36px 2.5% 64px !important;
+      grid-template-columns: minmax(0, 1fr) 460px !important;
+      gap: 36px !important;
+      align-items: start;
+    }
+    .detail-col  { min-width: 0; }
+    .payment-col {
+      position: sticky;
+      top: 86px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 transparent;
+    }
+    .payment-col::-webkit-scrollbar { width: 4px; }
+    .payment-col::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+
+    /* Responsive */
+    @media (max-width: 1300px) {
+      .page-layout { grid-template-columns: minmax(0, 1fr) 420px !important; gap: 28px !important; }
+    }
+    @media (max-width: 1100px) {
+      .page-layout { grid-template-columns: minmax(0, 1fr) 380px !important; padding: 32px 3% 56px !important; }
+    }
+    @media (max-width: 900px) {
+      .exam-hero-body { grid-template-columns: 1fr; gap: 28px; }
+      .exam-hero-right { display: none; }
+      .exam-stat-strip-inner { flex-wrap: wrap; gap: 0; }
+      .ess-item { padding: 10px 16px 10px 0; border-right: none; margin-right: 0; flex: 0 0 50%; }
+      .page-layout { grid-template-columns: 1fr !important; padding: 28px 4% 48px !important; gap: 24px !important; }
+      .pay-card-v2 { position: static; }
+      .payment-col { position: static !important; }
+      .sticky-pay-bar { display: flex; }
+      .info-grid-v2 { grid-template-columns: 1fr 1fr; }
+      .subj-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .exam-hero-inner { padding: 32px 4% 38px; }
+      .exam-hero h1 { font-size: 1.65rem; }
+      .step-flow { padding: 14px 16px; gap: 6px; }
+      .sf-circle { width: 32px; height: 32px; font-size: .76rem; }
+      .sf-name { font-size: .78rem; }
+      .sf-label { display: none; }
+      .eblock { padding: 20px 16px; }
+      .pcv2-body { padding: 16px; }
+      .pcv2-methods { grid-template-columns: 1fr 1fr 1fr; }
+      .sched-table { font-size: .76rem; }
+      .mark-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .info-grid-v2 { grid-template-columns: 1fr; }
+      .subj-grid { grid-template-columns: 1fr; }
+      .ess-item { flex: 0 0 100%; border-bottom: 1px solid rgba(255,255,255,.08); }
+    }
+    @media (max-width: 420px) {
+      .page-layout { padding: 20px 3.5% 40px !important; }
+      .eblock { padding: 18px 14px; }
+      .pcv2-header { padding: 22px 18px 18px; }
+      .pcv2-body { padding: 14px; }
+      .exam-hero h1 { font-size: 1.45rem; }
+      .pcv2-methods { grid-template-columns: 1fr 1fr 1fr; }
+      .pcv2-method-btn { padding: 10px 4px; font-size: .65rem; }
+    }
+  </style>
+</head>
+<body id="examPage">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">
+      <img src="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png" alt="TAXILA School Logo"/>
+    </div>
+    <div class="nav-brand-text">
+      <strong>TAXILA</strong>
+      <span>EXCELLENCE IN EDUCATION</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="parental-session.html">Parental Session</a>
+    <a href="entrance-exam.html" class="active nav-cta">Entrance Exam</a>
+  </div>
+  <div class="nav-right">
+    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+      <span class="dt-sun">☀️</span><span class="dt-moon">🌙</span>
+    </button>
+    <button class="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" role="dialog" aria-modal="true">
+  <button class="mobile-nav-close" aria-label="Close">&#10005;</button>
+  <a href="index.html">Home</a>
+  <a href="index.html#programs">Programs</a>
+  <a href="entrance-exam.html">Entrance Exam</a>
+  <a href="parental-session.html">Parental Session</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ═══════════ EXAM HERO ═══════════ -->
+<div class="exam-hero">
+  <div class="exam-hero-pattern"></div>
+  <div class="exam-hero-orb1"></div>
+  <div class="exam-hero-orb2"></div>
+  <div class="exam-hero-inner">
+    <nav class="exam-breadcrumb">
+      <a href="index.html">Home</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Entrance Examination</span>
+    </nav>
+    <div class="exam-hero-body">
+      <div class="exam-hero-left">
+        <div class="exam-hero-tag">
+          <span class="live-dot"></span>
+          Registrations Open — 2025&ndash;26
+        </div>
+        <h1>School Entrance<br><span>Examination 2025&ndash;26</span></h1>
+        <p class="exam-hero-desc">
+          Register for Classes VI to X. Pay securely via PhonePe and receive your hall ticket, confirmation, and all updates directly on WhatsApp — instantly.
+        </p>
+        <div class="exam-hero-pills">
+          <span class="exam-hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            July 20, 2025
+          </span>
+          <span class="exam-hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2.5 Hours
+          </span>
+          <span class="exam-hero-pill">&#8377;500 Registration Fee</span>
+          <span class="exam-hero-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+            TAXILA Campus, Hyderabad
+          </span>
+          <span class="exam-hero-pill">Classes VI&ndash;X</span>
+        </div>
+      </div>
+      <div class="exam-hero-right">
+        <div class="exam-hero-stat-box">
+          <div class="ehsb-count"><span id="heroSeatCount">18</span></div>
+          <div class="ehsb-label">Seats Remaining</div>
+          <div class="ehsb-bar-wrap">
+            <div class="ehsb-bar-fill"></div>
+          </div>
+          <div class="ehsb-sub">72% seats filled · Register now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat strip -->
+  <div class="exam-stat-strip">
+    <div class="exam-stat-strip-inner">
+      <div class="ess-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <strong>42 students</strong>&nbsp;selected in Navodaya 2024
+      </div>
+      <div class="ess-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <strong>100% Refund</strong>&nbsp;if exam cancelled
+      </div>
+      <div class="ess-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <strong>256-bit SSL</strong>&nbsp;secured payments
+      </div>
+      <div class="ess-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+        <strong>Instant</strong>&nbsp;WhatsApp confirmation
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE LAYOUT ═══════════ -->
+<div class="page-layout" style="align-items:start">
+
+  <!-- ─── LEFT DETAIL COLUMN ─── -->
+  <div class="detail-col">
+
+    <!-- Step Flow Indicator -->
+    <div class="step-flow" id="stepIndicator">
+      <div class="sf-step">
+        <div class="sf-circle active" id="stepCircle1">1</div>
+        <div class="sf-info">
+          <div class="sf-label">Step 1</div>
+          <div class="sf-name active" id="stepName1">Make Payment</div>
+        </div>
+      </div>
+      <div class="sf-conn" id="stepConn1"></div>
+      <div class="sf-step">
+        <div class="sf-circle pending" id="stepCircle2">2</div>
+        <div class="sf-info">
+          <div class="sf-label">Step 2</div>
+          <div class="sf-name" id="stepName2">Fill Details</div>
+        </div>
+      </div>
+      <div class="sf-conn" id="stepConn2"></div>
+      <div class="sf-step">
+        <div class="sf-circle pending" id="stepCircle3">3</div>
+        <div class="sf-info">
+          <div class="sf-label">Step 3</div>
+          <div class="sf-name" id="stepName3">WhatsApp Confirm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Overview -->
+    <div class="eblock" data-reveal>
+      <div class="eblock-head">
+        <div class="eblock-icon">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </div>
+        <div class="eblock-title-group">
+          <div class="eblock-title">Exam Overview</div>
+          <div class="eblock-subtitle">All key dates and details at a glance</div>
+        </div>
+      </div>
+      <div class="info-grid-v2">
+        <div class="igv2-item">
+          <div class="igv2-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Exam Date
+          </div>
+          <div class="igv2-val accent">July 20, 2025 (Sunday)</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Reporting Time
+          </div>
+          <div class="igv2-val">8:30 AM (Sharp)</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Exam Time
+          </div>
+          <div class="igv2-val">9:00 AM – 11:30 AM</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">Duration</div>
+          <div class="igv2-val">2.5 Hours (150 min)</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">Mode</div>
+          <div class="igv2-val">Offline — Written Test</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+            Venue
+          </div>
+          <div class="igv2-val accent">TAXILA Campus, Hyderabad</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">Classes</div>
+          <div class="igv2-val">VI, VII, VIII, IX, X</div>
+        </div>
+        <div class="igv2-item">
+          <div class="igv2-label">Result Date</div>
+          <div class="igv2-val green">July 30, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Table -->
+    <div class="eblock" data-reveal>
+      <div class="eblock-head">
+        <div class="eblock-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="eblock-title-group">
+          <div class="eblock-title">Upcoming Exam Schedule</div>
+          <div class="eblock-subtitle">Class-wise dates and seat availability</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;border-radius:12px;border:1.5px solid #E2E8F0">
+        <table class="sched-table">
+          <thead>
+            <tr>
+              <th>Class</th><th>Exam Date</th><th>Interview</th><th>Seats</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Class VI</td><td>July 20, 2025</td><td>July 25, 2025</td><td>40</td><td><span class="pill-open"><span class="pill-dot"></span>Open</span></td></tr>
+            <tr><td>Class VII</td><td>July 20, 2025</td><td>July 25, 2025</td><td>30</td><td><span class="pill-open"><span class="pill-dot"></span>Open</span></td></tr>
+            <tr><td>Class VIII</td><td>July 27, 2025</td><td>Aug 1, 2025</td><td>25</td><td><span class="pill-soon"><span class="pill-dot"></span>Soon</span></td></tr>
+            <tr><td>Class IX</td><td>July 27, 2025</td><td>Aug 1, 2025</td><td>20</td><td><span class="pill-soon"><span class="pill-dot"></span>Soon</span></td></tr>
+            <tr><td>Class X</td><td>Aug 3, 2025</td><td>Aug 8, 2025</td><td>15</td><td><span class="pill-soon"><span class="pill-dot"></span>Soon</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Eligibility -->
+    <div class="eblock" data-reveal>
+      <div class="eblock-head">
+        <div class="eblock-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="eblock-title-group">
+          <div class="eblock-title">Eligibility Criteria</div>
+          <div class="eblock-subtitle">Ensure your child meets all requirements before applying</div>
+        </div>
+      </div>
+      <div class="elig-v2">
+        <div class="elig-v2-item">
+          <div class="elig-v2-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg></div>
+          <div class="elig-v2-text">Student must be currently studying in a recognised school or have passed the previous academic year.</div>
+        </div>
+        <div class="elig-v2-item">
+          <div class="elig-v2-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="elig-v2-text">Age limit: 10–16 years as of June 1, 2025, for Classes VI to X respectively.</div>
+        </div>
+        <div class="elig-v2-item">
+          <div class="elig-v2-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="elig-v2-text">Minimum 50% marks in the previous academic year is required for all classes.</div>
+        </div>
+        <div class="elig-v2-item">
+          <div class="elig-v2-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="elig-v2-text">Applicants must be Indian nationals. NRI students should contact the admissions office separately.</div>
+        </div>
+        <div class="elig-v2-item">
+          <div class="elig-v2-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="elig-v2-text">Original TC (Transfer Certificate) must be submitted within 30 days of admission confirmation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admission Timeline -->
+    <div class="eblock" data-reveal>
+      <div class="eblock-head">
+        <div class="eblock-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="eblock-title-group">
+          <div class="eblock-title">Admission Timeline</div>
+          <div class="eblock-subtitle">Important dates — mark your calendar</div>
+        </div>
+      </div>
+      <div class="tl-v2">
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">June 15 – July 15, 2025</div><div class="tl-v2-title">Online Registration Window</div><div class="tl-v2-desc">Register &amp; pay ₹500 registration fee via PhonePe on this page.</div></div>
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">July 16–18, 2025</div><div class="tl-v2-title">Hall Ticket Distribution</div><div class="tl-v2-desc">Hall tickets sent via WhatsApp and email to all registered students.</div></div>
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">July 20 / 27 / Aug 3, 2025</div><div class="tl-v2-title">Written Examination</div><div class="tl-v2-desc">At TAXILA School Campus. Carry hall ticket and school ID card.</div></div>
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">July 25 – Aug 8, 2025</div><div class="tl-v2-title">Personal Interviews</div><div class="tl-v2-desc">Shortlisted students called for a 15-minute personal interview round.</div></div>
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">July 30 – Aug 15, 2025</div><div class="tl-v2-title">Results Announced</div><div class="tl-v2-desc">Results sent via WhatsApp, email, and published on our website.</div></div>
+        <div class="tl-v2-item"><div class="tl-v2-dot"></div><div class="tl-v2-date">Aug 15–31, 2025</div><div class="tl-v2-title">Admission &amp; Fee Payment</div><div class="tl-v2-desc">Selected students complete admission formalities and pay tuition fees.</div></div>
+      </div>
+    </div>
+
+    <!-- LOCKED: Syllabus -->
+    <div class="lock-v2" id="lockSyllabus">
+      <div class="eblock lock-v2-content" style="margin-bottom:0">
+        <div class="eblock-head">
+          <div class="eblock-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="eblock-title-group"><div class="eblock-title">Detailed Syllabus (Class-wise)</div><div class="eblock-subtitle">Topic-wise breakdown for all 4 subjects</div></div>
+        </div>
+        <div class="accordion-item"><button class="accordion-btn">Class VI — Mathematics Syllabus <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body">Number System, HCF &amp; LCM, Fractions &amp; Decimals, Integers, Basic Algebra, Geometry (Lines &amp; Angles), Mensuration (Area &amp; Perimeter), Data Handling, Ratio &amp; Proportion.</div></div>
+        <div class="accordion-item"><button class="accordion-btn">Class VI — Science Syllabus <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body">Food: Where Does It Come From?, Components of Food, Fibre to Fabric, Sorting Materials, Separation of Substances, Changes Around Us, Living Organisms, Motion &amp; Measurement.</div></div>
+        <div class="accordion-item"><button class="accordion-btn">Class VII — Mathematics Syllabus <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body">Integers, Fractions &amp; Decimals, Simple Equations, Lines &amp; Angles, Triangles, Congruence, Comparing Quantities, Rational Numbers, Perimeter &amp; Area, Algebraic Expressions.</div></div>
+        <div class="accordion-item"><button class="accordion-btn">Class VIII — Mathematics Syllabus <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="accordion-body">Rational Numbers, Linear Equations, Quadrilaterals, Data Handling, Squares &amp; Square Roots, Cubes, Mensuration, Exponents &amp; Powers, Direct &amp; Inverse Proportions, Factorisation.</div></div>
+      </div>
+      <div class="lock-v2-shield">
+        <div class="lock-v2-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="lock-v2-msg">
+          <strong>Full Syllabus Locked</strong>
+          <span>Complete payment to unlock class-wise syllabus</span>
+        </div>
+        <a href="#" class="lock-v2-btn" onclick="document.getElementById('btnPayExam').click();return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pay ₹500 to Unlock
+        </a>
+      </div>
+    </div>
+
+    <!-- LOCKED: Hall Ticket -->
+    <div class="lock-v2" id="lockHallTicket" style="margin-top:20px">
+      <div class="eblock lock-v2-content" style="margin-bottom:0">
+        <div class="eblock-head">
+          <div class="eblock-icon"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg></div>
+          <div class="eblock-title-group"><div class="eblock-title">Hall Ticket &amp; Exam Day Instructions</div><div class="eblock-subtitle">What to bring, where to go, what to expect</div></div>
+        </div>
+        <p style="font-size:.86rem;color:#64748B;line-height:1.85">Carry your hall ticket (sent via WhatsApp) and school ID card. Arrive 30 minutes early. Mobile phones are strictly prohibited. Bring 2 blue/black pens and a pencil. Rough sheet provided. Water bottle is allowed.</p>
+      </div>
+      <div class="lock-v2-shield">
+        <div class="lock-v2-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="lock-v2-msg">
+          <strong>Hall Ticket Instructions Locked</strong>
+          <span>Pay to access exam day guide &amp; hall ticket</span>
+        </div>
+        <a href="#" class="lock-v2-btn" onclick="document.getElementById('btnPayExam').click();return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pay ₹500 to Unlock
+        </a>
+      </div>
+    </div>
+
+  </div>
+  <!-- ─── END LEFT COLUMN ─── -->
+
+  <!-- ─── RIGHT PAYMENT COLUMN ─── -->
+  <div class="payment-col">
+    <div class="pay-card-v2">
+
+      <!-- Card Header -->
+      <div class="pcv2-header">
+        <div class="pcv2-header-pattern"></div>
+        <div class="pcv2-header-orb"></div>
+        <div class="pcv2-hinner">
+          <div class="pcv2-hbadge"><span class="hb-dot"></span> Secure Registration</div>
+          <div class="pcv2-htitle">Registration &amp; Payment</div>
+          <div class="pcv2-hdesc">Secure your exam slot — pay once, register forever</div>
+          <div class="pcv2-seat-row">
+            <div class="pcv2-seat-bar-wrap">
+              <div class="pcv2-seat-bar"></div>
+            </div>
+            <div class="pcv2-seat-text"><strong id="cardSeatCount">18</strong> seats left</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcv2-body">
+
+        <!-- Success Banner -->
+        <div class="pcv2-success" id="paySuccessBanner">
+          <div class="s-icon">🎉</div>
+          <h4>Payment Successful!</h4>
+          <p>Your slot is secured. Now upload your payment screenshot below.</p>
+          <div class="pcv2-txn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+            Transaction ID: <span class="txn-id">—</span>
+          </div>
+        </div>
+
+        <!-- Screenshot Upload (Step 1.5 — shown after payment) -->
+        <div class="su-section" id="screenshotSection">
+          <div class="su-head">
+            <div class="su-head-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="su-head-text">
+              <strong>Upload Payment Screenshot</strong>
+              <span>This is mandatory — your registration will not proceed without it</span>
+            </div>
+          </div>
+
+          <div class="su-required-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Required — Screenshot of PhonePe / UPI payment confirmation
+          </div>
+
+          <div class="su-drop" id="suDrop">
+            <input type="file" id="screenshotInput" accept="image/*" capture="environment"/>
+            <div class="su-drop-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="su-drop-title">Tap to upload screenshot</div>
+            <div class="su-drop-sub">
+              Take a photo or choose from gallery
+              <span>Accepted: JPG, PNG, WebP · Max 5 MB</span>
+            </div>
+          </div>
+
+          <div class="su-preview" id="suPreview">
+            <img id="suPreviewImg" src="" alt="Payment screenshot"/>
+            <div class="su-preview-bar">
+              <div class="su-preview-ok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+                Screenshot uploaded successfully
+              </div>
+              <button class="su-preview-change" id="suChangeBtn" type="button">Change</button>
+            </div>
+          </div>
+
+          <button class="su-continue-btn" id="btnContinueAfterScreenshot" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            Continue to Registration Form
+          </button>
+        </div>
+
+        <!-- Pay Section -->
+        <div id="paySection">
+          <!-- Fee Breakdown -->
+          <div class="pcv2-fee-box">
+            <div class="pcv2-fee-title">Fee Breakdown</div>
+            <div class="pcv2-fee-row">
+              <span>Registration Fee</span>
+              <span><span class="strike">₹699</span> ₹450.00</span>
+            </div>
+            <div class="pcv2-fee-row savings">
+              <span>🎉 Early Bird Discount</span>
+              <span>− ₹199.00</span>
+            </div>
+            <div class="pcv2-fee-row">
+              <span>Processing Fee</span>
+              <span>₹45.00</span>
+            </div>
+            <div class="pcv2-fee-row">
+              <span>GST (18%)</span>
+              <span>₹5.00</span>
+            </div>
+            <div class="pcv2-fee-row total">
+              <span>Total Payable</span>
+              <span>₹500.00</span>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="pcv2-methods">
+            <button class="pcv2-method-btn selected pay-method-btn"><span class="pcv2-method-icon">📱</span>UPI App</button>
+            <button class="pcv2-method-btn pay-method-btn"><span class="pcv2-method-icon">💳</span>Card</button>
+            <button class="pcv2-method-btn pay-method-btn"><span class="pcv2-method-icon">🏦</span>Net Banking</button>
+          </div>
+
+          <!-- Rules & Important Notes (shown ABOVE pay button) -->
+          <div class="pcv2-rules">
+            <div class="pcv2-rules-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Read before paying
+            </div>
+            <ul class="pcv2-rules-list">
+              <li>Registration fee ₹500 is <strong>non-refundable</strong> once exam is held</li>
+              <li>One student can register <strong>only once</strong> per academic year</li>
+              <li>Hall ticket is mandatory — <strong>no entry without it</strong></li>
+              <li>Keep WhatsApp number active for all communications</li>
+              <li>Upload payment screenshot immediately after paying</li>
+            </ul>
+          </div>
+
+          <!-- PhonePe Pay Button -->
+          <button class="pcv2-pay-btn" id="btnPayExam" data-amount="50000">
+            <div class="pcv2-pay-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="pcv2-pay-text">
+              <span class="pt-main">Pay ₹500 via PhonePe</span>
+              <span class="pt-sub">UPI · Card · Net Banking</span>
+            </div>
+          </button>
+
+          <!-- Trust Row -->
+          <div class="pcv2-trust-row">
+            <div class="pcv2-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              256-bit SSL
+            </div>
+            <div class="pcv2-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              PCI DSS
+            </div>
+            <div class="pcv2-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              RBI Licensed
+            </div>
+            <div class="pcv2-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Refund
+            </div>
+          </div>
+        </div>
+
+        <!-- Redirecting notice (shown after screenshot upload while redirecting) -->
+        <div id="redirectNotice" style="display:none;text-align:center;padding:28px 20px">
+          <div style="font-size:2rem;margin-bottom:10px">⏳</div>
+          <p style="font-size:.9rem;font-weight:600;color:#334155">Taking you to the registration form...</p>
+          <p style="font-size:.76rem;color:#94A3B8;margin-top:5px">Please wait</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <!-- ─── END RIGHT COLUMN ─── -->
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <strong>TAXILA SCHOOL</strong>
+      <p>Committed to excellence in education since 2000.</p>
+      <div class="footer-socials">
+        <a class="social-link" href="#" aria-label="Facebook">f</a>
+        <a class="social-link" href="#" aria-label="Instagram">&#9679;</a>
+        <a class="social-link" href="#" aria-label="WhatsApp">W</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="parental-session.html">Parental Session</a></li>
+        <li><a href="index.html#preparation">Preparation Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Payment Issues</a></li>
+        <li><a href="#">Registration Help</a></li>
+        <li><a href="index.html#faq">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+        +91 79897 70033
+      </div>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        admissions@taxilaschool.edu.in
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TAXILA School. All rights reserved.</p>
+    <div class="footer-bottom-badges">
+      <span class="footer-badge">CBSE Affiliated</span>
+      <span class="footer-badge">Secure Payments</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ PAYMENT MODAL ═══════════ -->
+<div class="modal-bg" id="paymentModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>PhonePe Payment &mdash; TAXILA School</h3>
+      <button class="modal-close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.8rem;color:var(--text-2);text-align:center;margin-bottom:16px">
+        Amount: <strong id="modal-amount" style="color:var(--s900);font-size:1.05rem">&#8377;500.00</strong>
+        &nbsp;&middot;&nbsp; Order: <span id="modal-order" style="font-size:.76rem;color:var(--text-3)">—</span>
+      </p>
+      <div style="text-align:center;margin-bottom:16px">
+        <div class="qr-image-wrap">
+          <img class="qr-image" src="https://res.cloudinary.com/diancfp03/image/upload/v1781592272/WhatsApp_Image_2026-06-16_at_12.12.58_PM_zyuj5l.jpg" alt="TAXILA School official PhonePe QR code" oncontextmenu="return false" draggable="false"/>
+          <span class="qr-badge">&#10003; Official TAXILA School QR</span>
+        </div>
+        <p style="font-size:.74rem;color:var(--text-3);margin-top:6px">Scan with any UPI app &mdash; verify name shows <strong>TAXILA School</strong> before paying</p>
+      </div>
+      <div class="upi-row">
+        <span>91999249999@ybl</span>
+        <button class="btn-copy">Copy</button>
+      </div>
+      <div class="modal-or">or</div>
+      <button class="btn-phonepe-open">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Open PhonePe App
+      </button>
+      <div class="txn-confirm-row">
+        <label for="txnIdInput">After paying, enter the UPI Transaction / Reference ID</label>
+        <input type="text" id="txnIdInput" class="txn-input" placeholder="e.g. T2506161234567890"/>
+      </div>
+      <button class="btn-demo">&#10003; I&rsquo;ve Completed the Payment</button>
+      <p style="font-size:.68rem;color:var(--text-3);text-align:center;margin-top:12px">
+        Payment verified manually by TAXILA School admissions team
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Mobile Pay Bar -->
+<div class="sticky-pay-bar" id="stickyPayBar">
+  <div class="spb-price">
+    <div class="spb-orig">₹699</div>
+    <div class="spb-val">₹500 <span style="font-size:.72rem;font-weight:600;color:#64748B">only</span></div>
+  </div>
+  <button class="spb-btn" onclick="document.getElementById('btnPayExam').click()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    Pay via PhonePe
+  </button>
+</div>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <span class="wa-tooltip">Chat with Admissions</span>
+  <button class="wa-float-btn" aria-label="WhatsApp" onclick="window.open('https://wa.me/919199924999?text=Hi%2C+I+want+to+register+for+the+entrance+exam','_blank')">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </button>
+</div>
+
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<div class="toast-wrap"></div>
+<div class="page-loader"><div class="loader-ring"></div><p>Processing...</p></div>
+
+<script>
+  // Sync seat count with hero
+  document.addEventListener('DOMContentLoaded', () => {
+    const hero = document.getElementById('heroSeatCount');
+    const card = document.getElementById('cardSeatCount');
+    let seats = 18;
+    setInterval(() => {
+      if (seats > 12 && Math.random() < 0.06) {
+        seats--;
+        if (hero) hero.textContent = seats;
+        if (card) card.textContent = seats;
+      }
+    }, 8000);
+
+    // Sticky pay bar toggle
+    const payBar = document.getElementById('stickyPayBar');
+    const paySection = document.getElementById('paySection');
+    if (payBar) {
+      window.addEventListener('scroll', () => {
+        const hidden = !paySection || paySection.style.display === 'none';
+        payBar.style.display = hidden ? 'none' : 'flex';
+      }, { passive: true });
+    }
+
+    // Payment method tab toggle
+    document.querySelectorAll('.pay-method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    // Dark mode
+    const btn = document.getElementById('darkToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('taxila-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    if (btn) btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('taxila-theme', next);
+    });
+
+    // Override step indicator CSS selectors for new classes
+    const stepConn1 = document.getElementById('stepConn1');
+    const stepConn2 = document.getElementById('stepConn2');
+    // sf-conn.done uses CSS already
+  });
+</script>
+
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TAXILA School — Project Checklist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #1E3A8A;
+      --sky:    #3B82F6;
+      --light:  #EFF6FF;
+      --green:  #059669;
+      --amber:  #D97706;
+      --red:    #DC2626;
+      --border: #E2E8F0;
+      --text:   #0F172A;
+      --muted:  #64748B;
+      --bg:     #F8FAFC;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    /* ── PRINT BUTTON (screen only) ── */
+    .print-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff;
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .print-bar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      color: var(--blue);
+    }
+    .print-bar-title span { font-weight: 400; color: var(--muted); font-family: 'Inter', sans-serif; font-size: .82rem; margin-left: 10px; }
+    .print-actions { display: flex; gap: 10px; }
+    .btn-print {
+      padding: 9px 22px;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: .82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity .2s;
+    }
+    .btn-print:hover { opacity: .88; }
+    .btn-print svg { width: 14px; height: 14px; }
+    .btn-reset {
+      padding: 9px 18px;
+      background: #F1F5F9;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      cursor: pointer;
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 860px;
+      margin: 84px auto 60px;
+      padding: 0 24px;
+    }
+
+    /* ── COVER HEADER ── */
+    .cover {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #1D4ED8 100%);
+      border-radius: 20px;
+      padding: 48px 52px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .cover-orb {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96,165,250,.15) 0%, transparent 70%);
+      right: -60px; top: -80px;
+    }
+    .cover-inner { position: relative; z-index: 2; }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.8);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .cover h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .cover h1 span { color: #60A5FA; }
+    .cover-desc { color: rgba(255,255,255,.68); font-size: .88rem; line-height: 1.75; max-width: 520px; margin-bottom: 28px; }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cover-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.78);
+      font-size: .74rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .cover-meta-item svg { width: 12px; height: 12px; }
+
+    /* Progress summary */
+    .progress-bar-wrap {
+      margin-top: 24px;
+      background: rgba(255,255,255,.12);
+      border-radius: 999px;
+      height: 7px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4ADE80, #22C55E);
+      border-radius: 999px;
+      width: 0%;
+      transition: width .4s ease;
+    }
+    .progress-label { font-size: .72rem; color: rgba(255,255,255,.6); margin-top: 6px; }
+    .progress-label strong { color: #fff; }
+
+    /* ── SECTION CARDS ── */
+    .section-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 28px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .sh-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sh-icon svg { width: 20px; height: 20px; }
+    .sh-icon.blue   { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+    .sh-icon.green  { background: linear-gradient(135deg, #065F46, #059669); }
+    .sh-icon.amber  { background: linear-gradient(135deg, #92400E, #D97706); }
+    .sh-icon.red    { background: linear-gradient(135deg, #991B1B, #DC2626); }
+    .sh-icon.purple { background: linear-gradient(135deg, #4C1D95, #7C3AED); }
+    .sh-icon.teal   { background: linear-gradient(135deg, #134E4A, #0D9488); }
+    .sh-icon svg    { stroke: #fff; fill: none; stroke-width: 2; }
+
+    .sh-text { flex: 1; }
+    .sh-part { font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 2px; }
+    .sh-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 800; color: var(--text); }
+    .sh-count {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+
+    /* ── SUBSECTION LABEL ── */
+    .sub-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 28px 8px;
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      border-bottom: 1px solid #F1F5F9;
+      background: var(--bg);
+    }
+    .sub-label::before {
+      content: '';
+      width: 3px; height: 12px;
+      border-radius: 2px;
+      background: var(--sky);
+      flex-shrink: 0;
+    }
+
+    /* ── CHECKLIST ITEMS ── */
+    .check-list { padding: 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 28px;
+      border-bottom: 1px solid #F8FAFC;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item:hover { background: #F8FAFC; }
+    .check-item.done { background: #F0FDF4; }
+    .check-item.done .ci-text { color: var(--muted); text-decoration: line-through; }
+    .check-item.done .ci-text-main { color: var(--muted); }
+
+    .ci-checkbox {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s;
+      background: #fff;
+    }
+    .check-item:hover .ci-checkbox { border-color: var(--sky); }
+    .check-item.done .ci-checkbox {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .ci-tick { display: none; width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 3; }
+    .check-item.done .ci-tick { display: block; }
+
+    .ci-body { flex: 1; min-width: 0; }
+    .ci-text-main { font-size: .86rem; font-weight: 600; color: var(--text); line-height: 1.55; }
+    .ci-note { font-size: .74rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+    .ci-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .62rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 7px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+    .tag-urgent { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+    .tag-time   { background: #FFFBEB; color: var(--amber); border: 1px solid #FDE68A; }
+    .tag-free   { background: #ECFDF5; color: var(--green); border: 1px solid #86EFAC; }
+    .tag-paid   { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+
+    /* ── PRIORITY TIMELINE ── */
+    .priority-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .priority-head {
+      padding: 20px 28px 16px;
+      border-bottom: 1.5px solid var(--border);
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    }
+    .priority-head h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .priority-head p { font-size: .76rem; color: rgba(255,255,255,.6); }
+    .priority-list { padding: 20px 28px; display: flex; flex-direction: column; gap: 10px; }
+    .pl-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+    }
+    .pl-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: .82rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .pl-num.c1 { background: linear-gradient(135deg, #DC2626, #F87171); }
+    .pl-num.c2 { background: linear-gradient(135deg, #D97706, #FCD34D); }
+    .pl-num.c3 { background: linear-gradient(135deg, #059669, #34D399); }
+    .pl-num.c4 { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+    .pl-num.c5 { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
+    .pl-num.c6 { background: linear-gradient(135deg, #0D9488, #2DD4BF); }
+    .pl-num.c7 { background: linear-gradient(135deg, #0F172A, #334155); }
+    .pl-body {}
+    .pl-title { font-size: .86rem; font-weight: 700; color: var(--text); }
+    .pl-why   { font-size: .74rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      text-align: center;
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: .76rem;
+      border-top: 1.5px solid var(--border);
+      margin-top: 8px;
+    }
+    .doc-footer strong { color: var(--blue); }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .print-bar { display: none !important; }
+      .page { margin: 0; padding: 20px 28px; max-width: 100%; }
+      .cover { border-radius: 12px; padding: 32px 36px; }
+      .cover h1 { font-size: 1.6rem; }
+      .section-card { break-inside: avoid; margin-bottom: 16px; box-shadow: none; }
+      .priority-card { break-inside: avoid; box-shadow: none; }
+      .check-item { padding: 9px 20px; }
+      .check-item:hover { background: transparent; }
+      .sh-icon { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .ci-tag  { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .pl-num  { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Print Bar -->
+<div class="print-bar">
+  <div class="print-bar-title">
+    TAXILA School — Project Checklist
+    <span>Click Print to save as PDF</span>
+  </div>
+  <div class="print-actions">
+    <button class="btn-reset" onclick="resetAll()">Reset All</button>
+    <button class="btn-print" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / Save as PDF
+    </button>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-pattern"></div>
+    <div class="cover-orb"></div>
+    <div class="cover-inner">
+      <div class="cover-badge">&#128203; Project Document · 2025</div>
+      <h1>TAXILA School<br><span>Website Launch Checklist</span></h1>
+      <p class="cover-desc">
+        A complete guide of everything to collect from the school owner and every technical task to complete before the entrance exam website goes live.
+      </p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Prepared: June 2025
+        </div>
+        <div class="cover-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          For: TAXILA School Website Project
+        </div>
+        <div class="cover-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span id="totalDone">0</span>&nbsp;/&nbsp;<span id="totalItems">0</span>&nbsp;tasks completed
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label"><strong id="progressPct">0%</strong> complete &nbsp;·&nbsp; Check items off as you finish them</div>
+    </div>
+  </div>
+
+  <!-- ═══ PART A ═══ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="sh-icon amber">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="sh-text">
+        <div class="sh-part">Part A</div>
+        <div class="sh-title">Things to Gather from the School Owner</div>
+      </div>
+      <div class="sh-count" id="countA">0 / 0 done</div>
+    </div>
+
+    <!-- Basic Info -->
+    <div class="sub-label">Basic School Information</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Exact school name (as officially registered)</div>
+          <div class="ci-note">As it should appear on the website, certificates, and receipts</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">School tagline or motto</div>
+          <div class="ci-note">e.g. "Shaping Tomorrow's Leaders" — currently placeholder text</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Full postal address with PIN code</div>
+          <div class="ci-note">Used in footer, Google Maps, and legal documents</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Google Maps link or Place ID</div>
+          <div class="ci-note">Search school on Google Maps → Share → Copy link. Used for footer map embed</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">All phone numbers (office, admissions, WhatsApp)</div>
+          <div class="ci-note">Currently showing +91 98765 43210 as placeholder — replace with real numbers</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Official email address (admissions + general enquiry)</div>
+          <div class="ci-note">Currently showing admissions@taxilaschool.edu.in as placeholder</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Domain name for the website
+            <span class="ci-tag tag-paid">Paid</span>
+          </div>
+          <div class="ci-note">e.g. taxilaschool.edu.in or taxilaschool.com — decide and purchase from GoDaddy / Namecheap</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="sub-label">Branding & Media</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">School logo — PNG with transparent background, high resolution</div>
+          <div class="ci-note">Minimum 512×512 px. Used in navbar, footer, and WhatsApp messages</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Principal's professional photograph</div>
+          <div class="ci-note">Minimum 800×1000 px, plain background preferred</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Principal's full name, qualification, and years of experience</div>
+          <div class="ci-note">e.g. "Dr. A. Ramesh | M.Ed., Ph.D. | 22 years in education"</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Principal's message (2–3 sentences for the website)</div>
+          <div class="ci-note">A short, inspiring quote about the school's vision</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">School campus and classroom photos (minimum 8–10 photos)</div>
+          <div class="ci-note">Used in homepage slideshow and gallery sections</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Social media handles — Facebook, Instagram, YouTube (if any)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results & Credibility -->
+    <div class="sub-label">Results & Credibility</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Actual student success stories with photos
+            <span class="ci-tag tag-urgent">Urgent</span>
+          </div>
+          <div class="ci-note">Need student name, school selected (Navodaya / Sainik), photo, and parent's written permission</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Year-wise count of students selected in Navodaya, Sainik, and other schools</div>
+          <div class="ci-note">Currently showing "42+ Navodaya Selections" — confirm the real number</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Parent testimonials (name + quote or WhatsApp message screenshots)</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Any awards, press coverage, or media mentions</div>
+          <div class="ci-note">Newspaper clippings, certificates, or news channel mentions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Details -->
+    <div class="sub-label">Exam & Program Details</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Confirmed exam dates for 2025–26
+            <span class="ci-tag tag-urgent">Urgent</span>
+          </div>
+          <div class="ci-note">Currently showing July 20, 27 and Aug 3 — confirm these are correct</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Confirmed registration fee amount for entrance exam</div>
+          <div class="ci-note">Currently showing ₹500 — confirm with owner</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Confirmed fee amount for parental session</div>
+          <div class="ci-note">Currently showing ₹200 — confirm with owner</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Exact number of seats available per class</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Full syllabus for each class (VI–X) — all 4 subjects</div>
+          <div class="ci-note">Currently locked behind payment — need real content to fill it in</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Exact exam venue address and room/hall details</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Refund policy in writing</div>
+          <div class="ci-note">When is a refund given? Process? Timeline? Currently shows "100% Refund if exam cancelled"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal & Financial -->
+    <div class="sub-label">Legal & Financial (for PhonePe Merchant Registration)</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">School's PAN card (mandatory for merchant registration)
+            <span class="ci-tag tag-urgent">Urgent</span>
+          </div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">GST number (if the school is GST registered)</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Bank account details — Account No., IFSC code, Account Name
+            <span class="ci-tag tag-urgent">Urgent</span>
+          </div>
+          <div class="ci-note">PhonePe will deposit collected payments to this account</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">CBSE / State Board affiliation number</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Trust or society registration document (if applicable)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="sub-label">WhatsApp & Communication</div>
+    <div class="check-list" data-group="A">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">The WhatsApp number that should receive all registration alerts
+            <span class="ci-tag tag-urgent">Urgent</span>
+          </div>
+          <div class="ci-note">This is the owner/admissions number. All payment + screenshot alerts go here</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Confirm if a WhatsApp Business account already exists on that number</div>
+          <div class="ci-note">If yes — you can upgrade it. If no — a new one needs to be set up</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Owner approval on the WhatsApp message format for parents</div>
+          <div class="ci-note">The confirmation message that parents receive after registering — owner should review and approve the text</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PART B ═══ -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="sh-icon blue">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="sh-text">
+        <div class="sh-part">Part B</div>
+        <div class="sh-title">Technical Tasks You Need to Complete</div>
+      </div>
+      <div class="sh-count" id="countB">0 / 0 done</div>
+    </div>
+
+    <!-- Domain & Hosting -->
+    <div class="sub-label">Domain & Hosting</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Purchase a domain name
+            <span class="ci-tag tag-paid">Paid ₹500–₹1000/yr</span>
+          </div>
+          <div class="ci-note">GoDaddy / Namecheap / BigRock — e.g. taxilaschool.edu.in or .com</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Set up web hosting for the HTML files
+            <span class="ci-tag tag-free">Free option: Netlify</span>
+          </div>
+          <div class="ci-note">Netlify (free), GitHub Pages (free), or shared hosting (₹2000/yr). Netlify is easiest — just drag and drop the folder</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Point domain DNS to the hosting server</div>
+          <div class="ci-note">Add an A record or CNAME in your domain registrar pointing to hosting IP</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Enable HTTPS / SSL certificate
+            <span class="ci-tag tag-free">Free via Cloudflare</span>
+          </div>
+          <div class="ci-note">Required for PhonePe webhooks. Netlify and Cloudflare give this free automatically</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backend Server -->
+    <div class="sub-label">Backend Server (Required for Real Payments)</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Set up a backend server (Node.js / Python / PHP)
+            <span class="ci-tag tag-free">Free tier: Railway / Render</span>
+          </div>
+          <div class="ci-note">This is mandatory — the PhonePe saltKey must never be exposed on the frontend</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Write the <code style="background:#F1F5F9;padding:1px 5px;border-radius:4px;font-size:.8rem">/api/create-payment</code> endpoint</div>
+          <div class="ci-note">Builds the PhonePe payload, signs it with SHA256, calls PhonePe API, returns redirectUrl to frontend</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Write the <code style="background:#F1F5F9;padding:1px 5px;border-radius:4px;font-size:.8rem">/api/phonepe-webhook</code> endpoint</div>
+          <div class="ci-note">Receives payment confirmation from PhonePe, verifies SHA256, marks payment as complete in database</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Set up a simple database to store registrations</div>
+          <div class="ci-note">SQLite (simple, no server) or MongoDB Atlas (free cloud tier). Stores student name, payment ID, class, phone, screenshot</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PhonePe -->
+    <div class="sub-label">PhonePe Payment Gateway</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Register the school at merchant.phonepe.com
+            <span class="ci-tag tag-urgent">Start Early — takes 3–7 days</span>
+          </div>
+          <div class="ci-note">Need PAN, bank account, and business details. Free to register</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Wait for KYC approval and copy credentials from dashboard</div>
+          <div class="ci-note">You will receive: merchantId, saltKey, saltIndex — paste these into js/payment.js lines 12–14</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test with PhonePe UAT (sandbox) environment first</div>
+          <div class="ci-note">Change env to 'UAT' and use test credentials to verify the full flow works</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Switch env to 'PRODUCTION' and do a live ₹1 test transaction</div>
+          <div class="ci-note">Do this before announcing the website to parents</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp API -->
+    <div class="sub-label">WhatsApp Business API (Meta)</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Create a Meta Developer account at developers.facebook.com
+            <span class="ci-tag tag-free">Free</span>
+          </div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Create a new App → add WhatsApp product → verify the school's phone number</div>
+          <div class="ci-note">The number must not be active on regular WhatsApp — use the dedicated business number</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Copy accessToken and phoneNumberId into js/payment.js (lines 28–29)</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Submit a Message Template for approval
+            <span class="ci-tag tag-time">Takes 1–3 days</span>
+          </div>
+          <div class="ci-note">Required for sending the first message to parents (outbound). Template must be approved by Meta before use</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test: complete a registration and verify both WhatsApp messages arrive</div>
+          <div class="ci-note">Owner alert (with screenshot image) + Parent confirmation (with registration summary)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="sub-label">Website Content — Replace All Placeholders</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Replace all placeholder phone numbers (+91 98765 43210) with real numbers</div>
+          <div class="ci-note">Appears in navbar, footer, WhatsApp button, and all 3 HTML pages</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Replace placeholder email with real email</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Replace "taxilaschool@phonepe" UPI ID with the real PhonePe UPI ID</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Add real Google Maps iframe embed code in the footer</div>
+          <div class="ci-note">Go to Google Maps → search school → Share → Embed a map → copy the iframe code</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Add real school photos to homepage slideshow and gallery</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Replace principal photo placeholder with real photo</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Add real student success story cards (with parent permission)</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Fill in the blog section with 3 real articles</div>
+          <div class="ci-note">Topics like "How to prepare for Navodaya", "5 tips for entrance exam", "What parents should know"</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Add real YouTube video ID to the video section (or remove the section)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics -->
+    <div class="sub-label">Analytics & Tracking</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Create Google Analytics 4 property
+            <span class="ci-tag tag-free">Free</span>
+          </div>
+          <div class="ci-note">analytics.google.com → Create property → copy Measurement ID (G-XXXXXXXX) → paste into &lt;head&gt; of all 3 pages</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Set up Meta Pixel (if running Facebook / Instagram ads)</div>
+          <div class="ci-note">business.facebook.com → Events Manager → Create Pixel → paste snippet into &lt;head&gt;</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testing -->
+    <div class="sub-label">Testing Before Launch</div>
+    <div class="check-list" data-group="B">
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test the complete payment flow end-to-end with a real transaction</div>
+          <div class="ci-note">Pay → Screenshot upload → Fill form → Verify both WhatsApp messages received</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test screenshot upload on Android and iPhone</div>
+          <div class="ci-note">Camera capture, gallery picker, and drag-and-drop on desktop</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test on mobile screens — Android Chrome and iPhone Safari</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Test all form validations (empty fields, wrong phone, wrong email)</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Confirm syllabus and hall ticket sections unlock after payment</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="ci-checkbox"><svg class="ci-tick" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ci-body">
+          <div class="ci-text-main">Share a preview link with the owner for final approval before going live</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Priority Order -->
+  <div class="priority-card">
+    <div class="priority-head">
+      <h3>&#9889; Recommended Order to Complete These Tasks</h3>
+      <p>Follow this sequence for the smoothest launch — some steps depend on others finishing first</p>
+    </div>
+    <div class="priority-list">
+      <div class="pl-item">
+        <div class="pl-num c1">1</div>
+        <div class="pl-body">
+          <div class="pl-title">Collect everything from the school owner (Part A)</div>
+          <div class="pl-why">You cannot build anything real without the actual content, photos, and fee confirmations</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c2">2</div>
+        <div class="pl-body">
+          <div class="pl-title">Register PhonePe Merchant Account — do this immediately</div>
+          <div class="pl-why">KYC approval takes 3–7 working days. Starting late delays everything else</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c3">3</div>
+        <div class="pl-body">
+          <div class="pl-title">Buy domain + set up hosting</div>
+          <div class="pl-why">Domain propagation takes up to 48 hours — buy early</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c4">4</div>
+        <div class="pl-body">
+          <div class="pl-title">Build and deploy the backend payment server</div>
+          <div class="pl-why">This is the most technical step. Required before real payments can work</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c5">5</div>
+        <div class="pl-body">
+          <div class="pl-title">Set up WhatsApp Business API + submit message template</div>
+          <div class="pl-why">Template approval by Meta takes 1–3 days — do this in parallel with Step 4</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c6">6</div>
+        <div class="pl-body">
+          <div class="pl-title">Replace all placeholder content with real school information</div>
+          <div class="pl-why">Photos, phone numbers, email, UPI ID, Google Maps embed, and student results</div>
+        </div>
+      </div>
+      <div class="pl-item">
+        <div class="pl-num c7">7</div>
+        <div class="pl-body">
+          <div class="pl-title">Test everything fully → get owner approval → Launch</div>
+          <div class="pl-why">Do a complete end-to-end test with a ₹1 real transaction before announcing to parents</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <strong>TAXILA School — Website Project Checklist</strong> &nbsp;·&nbsp;
+    Prepared June 2025 &nbsp;·&nbsp;
+    Tick items off as you complete them, then print or save as PDF
+  </div>
+
+</div>
+
+<script>
+  function toggle(item) {
+    item.classList.toggle('done');
+    saveState();
+    updateCounts();
+  }
+
+  function updateCounts() {
+    const allItems = document.querySelectorAll('.check-item');
+    const allDone  = document.querySelectorAll('.check-item.done');
+    const total    = allItems.length;
+    const done     = allDone.length;
+    const pct      = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('totalDone').textContent  = done;
+    document.getElementById('totalItems').textContent = total;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent  = pct + '%';
+
+    // Group A count
+    const aItems = document.querySelectorAll('[data-group="A"]').length
+      ? [...document.querySelectorAll('.check-item')].filter(i => i.closest('[data-group="A"]'))
+      : [];
+    const bItems = [...document.querySelectorAll('.check-item')].filter(i => i.closest('[data-group="B"]'));
+    const aDone  = aItems.filter(i => i.classList.contains('done')).length;
+    const bDone  = bItems.filter(i => i.classList.contains('done')).length;
+
+    const ca = document.getElementById('countA');
+    const cb = document.getElementById('countB');
+    if (ca) ca.textContent = aDone + ' / ' + aItems.length + ' done';
+    if (cb) cb.textContent = bDone + ' / ' + bItems.length + ' done';
+  }
+
+  function saveState() {
+    const items = [...document.querySelectorAll('.check-item')];
+    const state = items.map(i => i.classList.contains('done') ? 1 : 0);
+    try { localStorage.setItem('taxila-checklist', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('taxila-checklist') || '[]');
+      const items = document.querySelectorAll('.check-item');
+      saved.forEach((v, i) => { if (v && items[i]) items[i].classList.add('done'); });
+    } catch(e) {}
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all checkboxes?')) return;
+    document.querySelectorAll('.check-item').forEach(i => i.classList.remove('done'));
+    try { localStorage.removeItem('taxila-checklist'); } catch(e) {}
+    updateCounts();
+  }
+
+  // Init
+  loadState();
+  updateCounts();
+</script>
+
+</body>
+</html>

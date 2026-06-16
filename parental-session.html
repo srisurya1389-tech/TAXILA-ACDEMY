@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="TAXILA School Parental Sessions — Book your online expert-led session. Pay via PhonePe. Get Google Meet link instantly on WhatsApp."/>
+  <meta name="theme-color" content="#01579B"/>
+  <title>Parental Guidance Session — TAXILA School</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* Parent-session colour override */
+    .inner-hero { background: linear-gradient(135deg, #003d63 0%, #01579B 45%, #0097A7 100%); }
+    .payment-card-header { background: linear-gradient(135deg, #003d63, #006994); }
+    .btn-submit { background: linear-gradient(135deg, #003d63, #0097A7); }
+    .block-icon { background: linear-gradient(135deg, #003d63, #0097A7); }
+    .tl-dot { border-color: #0097A7; box-shadow: 0 0 0 3px #E0F7FA; }
+
+    /* ── SCREENSHOT UPLOAD SECTION ───────────────────── */
+    .su-section { display: none; margin-bottom: 4px; }
+    .su-section.show { display: block; }
+    .su-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; background: #FFF7ED;
+      border: 1.5px solid #FED7AA; border-radius: 12px; margin-bottom: 16px;
+    }
+    .su-head-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .su-head-icon svg { width: 15px; height: 15px; stroke: #fff; fill: none; }
+    .su-head-text strong { display: block; font-size: .82rem; font-weight: 800; color: #92400E; }
+    .su-head-text span   { font-size: .72rem; color: #B45309; }
+    .su-drop {
+      border: 2px dashed #93C5FD; border-radius: 14px; background: #F0F9FF;
+      padding: 32px 20px; text-align: center; cursor: pointer; transition: all .2s; position: relative;
+    }
+    .su-drop:hover, .su-drop.drag-over { border-color: #3B82F6; background: #EFF6FF; }
+    .su-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .su-drop-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px; box-shadow: 0 4px 14px rgba(30,64,175,.3);
+    }
+    .su-drop-icon svg { width: 24px; height: 24px; stroke: #fff; fill: none; }
+    .su-drop-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; font-weight: 800; color: #1E3A8A; margin-bottom: 5px; }
+    .su-drop-sub   { font-size: .76rem; color: #64748B; }
+    .su-drop-sub span { display: block; margin-top: 6px; font-size: .68rem; color: #94A3B8; }
+    .su-preview { display: none; border: 2px solid #86EFAC; border-radius: 14px; overflow: hidden; background: #ECFDF5; position: relative; }
+    .su-preview.show { display: block; }
+    .su-preview img { width: 100%; max-height: 220px; object-fit: contain; background: #fff; display: block; }
+    .su-preview-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #ECFDF5; }
+    .su-preview-ok { display: flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 700; color: #059669; }
+    .su-preview-ok svg { width: 14px; height: 14px; }
+    .su-preview-change { font-size: .74rem; font-weight: 700; color: #1E3A8A; background: none; border: none; cursor: pointer; text-decoration: underline; font-family: 'Inter', sans-serif; }
+    .su-required-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;
+      font-size: .68rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .su-continue-btn {
+      width: 100%; margin-top: 14px; padding: 14px 20px;
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #fff; border: none; border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: all .25s; box-shadow: 0 4px 16px rgba(5,150,105,.35);
+    }
+    .su-continue-btn:disabled { background: #94A3B8; box-shadow: none; cursor: not-allowed; }
+    .su-continue-btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(5,150,105,.45); }
+    .su-continue-btn svg { width: 16px; height: 16px; }
+  </style>
+</head>
+<body id="parentPage">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">
+      <img src="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png" alt="TAXILA School Logo"/>
+    </div>
+    <div class="nav-brand-text">
+      <strong>TAXILA</strong>
+      <span>EXCELLENCE IN EDUCATION</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="entrance-exam.html">Entrance Exam</a>
+    <a href="parental-session.html" class="active nav-cta">Parental Session</a>
+  </div>
+  <button class="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav-overlay" role="dialog" aria-modal="true">
+  <button class="mobile-nav-close" aria-label="Close">&#10005;</button>
+  <a href="index.html">Home</a>
+  <a href="index.html#programs">Programs</a>
+  <a href="entrance-exam.html">Entrance Exam</a>
+  <a href="parental-session.html">Parental Session</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- ═══════════ INNER HERO ═══════════ -->
+<div class="inner-hero">
+  <div class="slide-orb o1"></div>
+  <div class="slide-orb o2"></div>
+  <div class="inner-hero-inner">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Parental Guidance Session</span>
+    </nav>
+    <h1>Online Parental<br>Guidance Sessions</h1>
+    <p>Expert-led interactive sessions for parents. Understand how to support your child's learning journey, manage screen time, and build a growth mindset at home.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">[Session Date — TBD]</span>
+      <span class="hero-pill">10 AM &ndash; 12 PM</span>
+      <span class="hero-pill">&#8377;200 / Session</span>
+      <span class="hero-pill">Online &mdash; Google Meet</span>
+      <span class="hero-pill">Max 50 Parents</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE LAYOUT ═══════════ -->
+<div class="page-layout">
+
+  <!-- ─── LEFT DETAIL COLUMN ─── -->
+  <div class="detail-col">
+
+    <!-- Step Indicator -->
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-item">
+        <div class="step-circle active" id="stepCircle1">1</div>
+        <div class="step-info">
+          <div class="step-label">Step 1</div>
+          <div class="step-name active-step" id="stepName1">Make Payment</div>
+        </div>
+      </div>
+      <div class="step-connector" id="stepConn1"></div>
+      <div class="step-item">
+        <div class="step-circle pending" id="stepCircle2">2</div>
+        <div class="step-info">
+          <div class="step-label">Step 2</div>
+          <div class="step-name" id="stepName2">Fill Details</div>
+        </div>
+      </div>
+      <div class="step-connector" id="stepConn2"></div>
+      <div class="step-item">
+        <div class="step-circle pending" id="stepCircle3">3</div>
+        <div class="step-info">
+          <div class="step-label">Step 3</div>
+          <div class="step-name" id="stepName3">WhatsApp Confirm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlight Banner -->
+    <div class="session-highlight" data-reveal>
+      <div class="sh-icon">🎯</div>
+      <div class="sh-text">
+        <h3>Next Session: [Date — TBD]</h3>
+        <p>"Building Study Habits That Last" &mdash; 10 AM to 12 PM on Google Meet. Only 18 seats remaining!</p>
+      </div>
+    </div>
+
+    <!-- What You Get -->
+    <div class="detail-block" data-reveal>
+      <div class="block-heading">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>What You Get in Each Session</h3>
+      </div>
+      <div class="session-mini-grid">
+        <div class="smc"><div class="smc-icon">🎓</div><h4>Expert-Led Talks</h4><p>Educators &amp; child psychologists guide every session</p></div>
+        <div class="smc"><div class="smc-icon">🗣️</div><h4>Live Q&amp;A</h4><p>Ask your questions to experts in real-time</p></div>
+        <div class="smc"><div class="smc-icon">📹</div><h4>Session Recording</h4><p>Full recording sent to WhatsApp within 24 hours</p></div>
+        <div class="smc"><div class="smc-icon">📄</div><h4>Resource PDFs</h4><p>Guides, worksheets and tip sheets on WhatsApp</p></div>
+        <div class="smc"><div class="smc-icon">🤝</div><h4>Parent Community</h4><p>Connect with 500+ TAXILA parents in the group</p></div>
+        <div class="smc"><div class="smc-icon">📱</div><h4>7-Day WhatsApp Support</h4><p>Follow-up support after each session</p></div>
+      </div>
+    </div>
+
+    <!-- Session Agenda -->
+    <div class="detail-block" data-reveal>
+      <div class="block-heading">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <h3>Typical Session Agenda (2 Hours)</h3>
+      </div>
+      <div class="agenda-list">
+        <div class="agenda-row"><div class="agenda-time">10:00 AM</div><div><div class="agenda-title">Welcome &amp; Ice-Breaker</div><div class="agenda-desc">Introduction round, attendance, session objectives overview</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">10:15 AM</div><div><div class="agenda-title">Expert Keynote Talk (35 min)</div><div class="agenda-desc">Main topic presentation with research-backed insights and practical strategies</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">10:50 AM</div><div><div class="agenda-title">Open Q&amp;A Round — Part 1</div><div class="agenda-desc">Parents ask questions directly to the expert. Most-voted questions answered first</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">11:15 AM</div><div><div class="agenda-title">Case Study Discussion</div><div class="agenda-desc">Real-life student scenarios analysed. Practical takeaways for parents to implement at home</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">11:40 AM</div><div><div class="agenda-title">Open Q&amp;A Round — Part 2</div><div class="agenda-desc">Remaining questions answered. Resource links shared in the meeting chat</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">11:55 AM</div><div><div class="agenda-title">Wrap-Up &amp; Next Session Preview</div><div class="agenda-desc">Summary, action items for the week, next session's topic announced</div></div></div>
+        <div class="agenda-row"><div class="agenda-time">12:00 PM</div><div><div class="agenda-title">Session Ends</div><div class="agenda-desc">Recording + PDF resources sent to WhatsApp within 2 hours of session end</div></div></div>
+      </div>
+    </div>
+
+    <!-- Upcoming Sessions -->
+    <div class="detail-block" data-reveal>
+      <div class="block-heading">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Upcoming Sessions</h3>
+      </div>
+      <div>
+        <div class="upcoming-row">
+          <div class="date-box"><div class="db-day">22</div><div class="db-month">JUN</div></div>
+          <div class="upcoming-info">
+            <div class="upcoming-title">Building Study Habits That Last</div>
+            <div class="upcoming-meta">10 AM&ndash;12 PM &nbsp;|&nbsp; Google Meet &nbsp;|&nbsp; Dr. Ananya Sharma</div>
+          </div>
+          <span class="pill-soon"><span class="pill-dot"></span>18 Left</span>
+        </div>
+        <div class="upcoming-row">
+          <div class="date-box"><div class="db-day">29</div><div class="db-month">JUN</div></div>
+          <div class="upcoming-info">
+            <div class="upcoming-title">Managing Screen Time &amp; Digital Wellness</div>
+            <div class="upcoming-meta">10 AM&ndash;12 PM &nbsp;|&nbsp; Google Meet &nbsp;|&nbsp; Mr. Rahul Verma</div>
+          </div>
+          <span class="pill-open"><span class="pill-dot"></span>Open</span>
+        </div>
+        <div class="upcoming-row">
+          <div class="date-box"><div class="db-day">06</div><div class="db-month">JUL</div></div>
+          <div class="upcoming-info">
+            <div class="upcoming-title">Exam Anxiety: How to Help Your Child</div>
+            <div class="upcoming-meta">10 AM&ndash;12 PM &nbsp;|&nbsp; Google Meet &nbsp;|&nbsp; Dr. Priya Nair</div>
+          </div>
+          <span class="pill-open"><span class="pill-dot"></span>Open</span>
+        </div>
+        <div class="upcoming-row">
+          <div class="date-box"><div class="db-day">13</div><div class="db-month">JUL</div></div>
+          <div class="upcoming-info">
+            <div class="upcoming-title">Building Emotional Intelligence in Kids</div>
+            <div class="upcoming-meta">10 AM&ndash;12 PM &nbsp;|&nbsp; Google Meet &nbsp;|&nbsp; Dr. Ananya Sharma</div>
+          </div>
+          <span class="pill-open"><span class="pill-dot"></span>Open</span>
+        </div>
+        <div class="upcoming-row">
+          <div class="date-box"><div class="db-day">20</div><div class="db-month">JUL</div></div>
+          <div class="upcoming-info">
+            <div class="upcoming-title">Nutrition &amp; Sleep for Academic Success</div>
+            <div class="upcoming-meta">10 AM&ndash;12 PM &nbsp;|&nbsp; Google Meet &nbsp;|&nbsp; Dr. Kavitha Rao</div>
+          </div>
+          <span class="pill-open"><span class="pill-dot"></span>Open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Experts -->
+    <div class="detail-block" data-reveal>
+      <div class="block-heading">
+        <div class="block-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Meet Our Session Experts</h3>
+      </div>
+      <div class="expert-card">
+        <div class="expert-av">AS</div>
+        <div class="expert-info">
+          <h4>Dr. Ananya Sharma</h4>
+          <p>PhD in Child Psychology. 18 years of experience. Former consultant at NIMHANS, Bangalore.</p>
+          <span class="expert-tag">Child Psychologist</span>
+        </div>
+      </div>
+      <div class="expert-card">
+        <div class="expert-av">RV</div>
+        <div class="expert-info">
+          <h4>Mr. Rahul Verma</h4>
+          <p>M.Ed., Digital Literacy Expert. 12+ years working on EdTech and screen wellness programmes.</p>
+          <span class="expert-tag">Digital Wellness</span>
+        </div>
+      </div>
+      <div class="expert-card">
+        <div class="expert-av">PN</div>
+        <div class="expert-info">
+          <h4>Dr. Priya Nair</h4>
+          <p>Specialist in academic performance anxiety. Author of "Calm Kids, Sharp Minds" (bestseller).</p>
+          <span class="expert-tag">Anxiety &amp; Wellness</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCKED: Resources & Meet Link -->
+    <div class="lock-wrap" id="lockResources">
+      <div class="detail-block lock-content">
+        <div class="block-heading">
+          <div class="block-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <h3>Session Resource Kit (Exclusive)</h3>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">20-page PDF: "The Parent's Guide to Academic Excellence"</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">Weekly Study Planner Template (Printable PDF)</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">Full session recording (Google Drive link via WhatsApp)</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">WhatsApp group access for 7-day follow-up support</div></div>
+        </div>
+      </div>
+      <div class="lock-shield">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p>Pay &#8377;200 to unlock resources &amp; Google Meet link</p>
+      </div>
+    </div>
+
+    <!-- LOCKED: Meet Link -->
+    <div class="lock-wrap" id="lockMeetLink" style="margin-top:20px">
+      <div class="detail-block lock-content">
+        <div class="block-heading">
+          <div class="block-icon"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.845v6.31a1 1 0 0 1-1.447.894L15 14"/><rect x="1" y="6" width="15" height="12" rx="2"/></svg></div>
+          <h3>Google Meet Link &amp; Instructions</h3>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><div class="lbl">Meet Link</div><div class="val accent">meet.google.com/xxx-yyyy-zzz</div></div>
+          <div class="info-item"><div class="lbl">Meeting ID</div><div class="val">xxx-1234-abc</div></div>
+          <div class="info-item"><div class="lbl">Passcode</div><div class="val">TAXILA2025</div></div>
+          <div class="info-item"><div class="lbl">Join Early</div><div class="val">5 minutes before</div></div>
+        </div>
+      </div>
+      <div class="lock-shield">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p>Pay to receive the Google Meet link on WhatsApp</p>
+      </div>
+    </div>
+
+  </div>
+  <!-- ─── END LEFT COLUMN ─── -->
+
+  <!-- ─── RIGHT PAYMENT COLUMN ─── -->
+  <div class="payment-col">
+    <div class="payment-card">
+      <div class="payment-card-header">
+        <h3>Book Your Session</h3>
+        <p>Pay &#8377;200 &mdash; Get Google Meet link on WhatsApp instantly</p>
+      </div>
+      <div class="payment-body">
+
+        <!-- Session Selector -->
+        <div class="form-group" style="margin-bottom:16px">
+          <label class="form-label">Select Session <span class="req">*</span></label>
+          <select class="form-control" id="sessionSelect">
+            <option value="">Choose a session date...</option>
+            <option>June 22 &mdash; Building Study Habits (18 Seats Left)</option>
+            <option>June 29 &mdash; Screen Time &amp; Digital Wellness</option>
+            <option>July 6 &mdash; Exam Anxiety: Help Your Child</option>
+            <option>July 13 &mdash; Building Emotional Intelligence</option>
+            <option>July 20 &mdash; Nutrition &amp; Sleep for Success</option>
+          </select>
+        </div>
+
+        <div class="fee-table">
+          <div class="fee-row"><span>Session Fee</span><span>&#8377;175.00</span></div>
+          <div class="fee-row"><span>Processing Fee</span><span>&#8377;21.00</span></div>
+          <div class="fee-row"><span>GST (18%)</span><span>&#8377;4.00</span></div>
+          <div class="fee-row"><span>Total Payable</span><span>&#8377;200.00</span></div>
+        </div>
+
+        <!-- Success Banner -->
+        <div class="pay-success-banner" id="paySuccessBannerParent">
+          <div class="success-ico">✅</div>
+          <h4>Payment Successful!</h4>
+          <p>Transaction ID: <strong class="txn-id">—</strong><br>Please fill in your details below.</p>
+        </div>
+
+        <!-- Screenshot Upload (shown after payment) -->
+        <div class="su-section" id="screenshotSectionParent">
+          <div class="su-head">
+            <div class="su-head-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="su-head-text">
+              <strong>Upload Payment Screenshot</strong>
+              <span>This is mandatory — your registration will not proceed without it</span>
+            </div>
+          </div>
+          <div class="su-required-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Required — Screenshot of PhonePe / UPI payment confirmation
+          </div>
+          <div class="su-drop" id="suDropParent">
+            <input type="file" id="screenshotInputParent" accept="image/*" capture="environment"/>
+            <div class="su-drop-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="su-drop-title">Tap to upload screenshot</div>
+            <div class="su-drop-sub">
+              Take a photo or choose from gallery
+              <span>Accepted: JPG, PNG, WebP &middot; Max 5 MB</span>
+            </div>
+          </div>
+          <div class="su-preview" id="suPreviewParent">
+            <img id="suPreviewImgParent" src="" alt="Payment screenshot"/>
+            <div class="su-preview-bar">
+              <div class="su-preview-ok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+                Screenshot uploaded successfully
+              </div>
+              <button class="su-preview-change" id="suChangeBtnParent" type="button">Change</button>
+            </div>
+          </div>
+          <button class="su-continue-btn" id="btnContinueAfterScreenshotParent" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            Continue to Registration Form
+          </button>
+        </div>
+
+        <!-- PhonePe Pay Section -->
+        <div id="paySectionParent">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+            <span style="background:#5A189A;color:#fff;font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:4px;letter-spacing:.5px">PhonePe</span>
+            <span style="font-size:.78rem;font-weight:600;color:var(--text-2)">Secure Payment Gateway</span>
+          </div>
+          <div class="pay-methods">
+            <button class="pay-method-btn selected"><span class="pm-icon">📱</span>UPI App</button>
+            <button class="pay-method-btn"><span class="pm-icon">💳</span>Card</button>
+            <button class="pay-method-btn"><span class="pm-icon">🏦</span>Net Banking</button>
+          </div>
+          <button class="btn-pay-phonepe" id="btnPayParent" data-amount="20000">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Pay &#8377;200 via PhonePe
+          </button>
+          <div class="secure-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            256-bit SSL &nbsp;&middot;&nbsp; PCI DSS Compliant
+          </div>
+        </div>
+
+        <!-- Registration Form (post-payment) -->
+        <form class="reg-form" id="regFormParent" novalidate>
+          <p style="font-size:.8rem;color:var(--text-2);margin-bottom:16px;line-height:1.7">
+            Fill in your details — Google Meet link &amp; confirmation will be sent to your WhatsApp.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Parent / Guardian Name <span class="req">*</span></label>
+            <input type="text" name="parentName" class="form-control" placeholder="Your full name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Mobile Number <span class="req">*</span></label>
+            <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile number" maxlength="10" data-type="phone" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="req">*</span></label>
+            <input type="email" name="email" class="form-control" placeholder="your@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Child's Full Name <span class="req">*</span></label>
+            <input type="text" name="studentName" class="form-control" placeholder="Your child's name" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Child's Class <span class="req">*</span></label>
+              <select name="childClass" class="form-control" required>
+                <option value="">Select</option>
+                <option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option>
+                <option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Child's Age <span class="req">*</span></label>
+              <input type="number" name="childAge" class="form-control" placeholder="e.g. 12" min="5" max="18" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current School <span class="req">*</span></label>
+            <input type="text" name="currentSchool" class="form-control" placeholder="School name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Session Date <span class="req">*</span></label>
+            <select name="sessionDate" class="form-control" required>
+              <option value="">Select Session</option>
+              <option>June 22 &mdash; Building Study Habits</option>
+              <option>June 29 &mdash; Screen Time &amp; Digital Wellness</option>
+              <option>July 6 &mdash; Exam Anxiety Help</option>
+              <option>July 13 &mdash; Emotional Intelligence</option>
+              <option>July 20 &mdash; Nutrition &amp; Sleep</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Main Question for the Expert</label>
+            <textarea name="concern" class="form-control" placeholder="Optional — your question will be prioritised in the Q&amp;A"></textarea>
+          </div>
+          <div class="wa-hint">
+            <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Google Meet link + session resources will be sent to your WhatsApp within minutes of registration.
+          </div>
+          <button type="submit" class="btn-submit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Confirm &amp; Send to WhatsApp
+          </button>
+        </form>
+
+        <!-- WA States -->
+        <div class="wa-sending" id="waSendingParent">
+          <div class="wa-ring"></div>
+          <p>Sending details to WhatsApp...</p>
+          <p style="font-size:.76rem;color:var(--text-3);margin-top:4px">Please wait</p>
+        </div>
+        <div class="wa-sent" id="waSentParent">
+          <div class="ws-icon">✅</div>
+          <h4>Details Saved — Pending Verification</h4>
+          <p>
+            A WhatsApp chat with TAXILA School admissions just opened in a new tab with your details pre-filled.<br>
+            Please tap <strong>Send</strong>, then attach your payment screenshot as the next message.<br><br>
+            Your seat is confirmed and the Google Meet link sent only after the admissions team manually verifies your payment.<br><br>
+            Queries? Call <strong>+91 79897 70033</strong>
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Benefits Summary -->
+    <div class="detail-block" style="margin-top:18px" data-reveal>
+      <div class="block-heading" style="margin-bottom:16px">
+        <div class="block-icon" style="background:linear-gradient(135deg,#003d63,#0097A7)">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Session Benefits</h3>
+      </div>
+      <div class="elig-list">
+        <div class="elig-item" style="border-left-color:#0097A7">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0097A7" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+          <span><strong>Instant WhatsApp confirmation</strong> — Google Meet link delivered within minutes of payment completion</span>
+        </div>
+        <div class="elig-item" style="border-left-color:#0097A7">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0097A7" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span><strong>Full session recording</strong> — sent to your WhatsApp if you miss any part of the session</span>
+        </div>
+        <div class="elig-item" style="border-left-color:#0097A7">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0097A7" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span><strong>7-day expert follow-up</strong> — continued support in the WhatsApp group after each session</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- ─── END RIGHT COLUMN ─── -->
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <strong>TAXILA SCHOOL</strong>
+      <p>Committed to excellence in education since 2000.</p>
+      <div class="footer-socials">
+        <a class="social-link" href="#" aria-label="Facebook">f</a>
+        <a class="social-link" href="#" aria-label="Instagram">&#9679;</a>
+        <a class="social-link" href="#" aria-label="WhatsApp">W</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="entrance-exam.html">Entrance Exam</a></li>
+        <li><a href="index.html#preparation">Preparation Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Payment Issues</a></li>
+        <li><a href="#">Session Help</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+        +91 79897 70033
+      </div>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        sessions@taxilaschool.edu.in
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TAXILA School. All rights reserved.</p>
+    <div class="footer-bottom-badges">
+      <span class="footer-badge">Secure Payments</span>
+      <span class="footer-badge">Privacy Protected</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Payment Modal -->
+<div class="modal-bg" id="paymentModal">
+  <div class="modal-box">
+    <div class="modal-head" style="background:linear-gradient(135deg,#003d63,#006994)">
+      <h3>PhonePe Payment &mdash; Parental Session</h3>
+      <button class="modal-close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.8rem;color:var(--text-2);text-align:center;margin-bottom:16px">
+        Amount: <strong id="modal-amount" style="color:var(--s900);font-size:1.05rem">&#8377;200.00</strong>
+        &nbsp;&middot;&nbsp; Order: <span id="modal-order" style="font-size:.76rem;color:var(--text-3)">—</span>
+      </p>
+      <div style="text-align:center;margin-bottom:16px">
+        <div class="qr-image-wrap">
+          <img class="qr-image" src="https://res.cloudinary.com/diancfp03/image/upload/v1781592272/WhatsApp_Image_2026-06-16_at_12.12.58_PM_zyuj5l.jpg" alt="TAXILA School official PhonePe QR code" oncontextmenu="return false" draggable="false"/>
+          <span class="qr-badge">&#10003; Official TAXILA School QR</span>
+        </div>
+        <p style="font-size:.74rem;color:var(--text-3);margin-top:6px">Scan with any UPI app &mdash; verify name shows <strong>TAXILA School</strong> before paying</p>
+      </div>
+      <div class="upi-row">
+        <span>91999249999@ybl</span>
+        <button class="btn-copy">Copy</button>
+      </div>
+      <div class="modal-or">or</div>
+      <button class="btn-phonepe-open" style="background:linear-gradient(135deg,#003d63,#0097A7)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Open PhonePe App
+      </button>
+      <div class="txn-confirm-row">
+        <label for="txnIdInput">After paying, enter the UPI Transaction / Reference ID</label>
+        <input type="text" id="txnIdInput" class="txn-input" placeholder="e.g. T2506161234567890"/>
+      </div>
+      <button class="btn-demo">&#10003; I&rsquo;ve Completed the Payment</button>
+      <p style="font-size:.68rem;color:var(--text-3);text-align:center;margin-top:12px">
+        Payment verified manually by TAXILA School admissions team
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <span class="wa-tooltip">Chat with Admissions</span>
+  <button class="wa-float-btn" aria-label="WhatsApp" onclick="window.open('https://wa.me/919199924999?text=Hi%2C+I+want+to+book+a+parental+session','_blank')">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </button>
+</div>
+
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<div class="toast-wrap"></div>
+<div class="page-loader"><div class="loader-ring"></div><p>Processing...</p></div>
+
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

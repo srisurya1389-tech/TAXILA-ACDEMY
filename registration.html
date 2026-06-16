@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="TAXILA School — Complete your registration after payment verification."/>
+  <meta name="theme-color" content="#1E40AF"/>
+  <title>Registration Form — TAXILA School</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body {
+      background-color: var(--page-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       SPACER (pushes content below fixed navbar)
+    ══════════════════════════════════════════════════════ */
+    .nav-spacer { height: 68px; }
+
+    /* ══════════════════════════════════════════════════════
+       PROGRESS BAR
+    ══════════════════════════════════════════════════════ */
+    .reg-prog {
+      background: #fff;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding: 0 4%;
+      position: sticky;
+      top: 68px;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    }
+    .rp-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .rp-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      flex: 1;
+      min-width: 0;
+    }
+    .rp-connector {
+      width: 28px; height: 2px;
+      background: #E2E8F0;
+      flex-shrink: 0;
+      border-radius: 1px;
+    }
+    .rp-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900; font-size: .8rem;
+      flex-shrink: 0;
+      transition: all .3s;
+    }
+    .rp-dot.done   { background: #059669; color: #fff; box-shadow: 0 2px 8px rgba(5,150,105,.3); }
+    .rp-dot.active { background: linear-gradient(135deg,#1E3A8A,#3B82F6); color: #fff; box-shadow: 0 3px 10px rgba(30,64,175,.4); }
+    .rp-dot.idle   { background: #F1F5F9; color: #94A3B8; border: 2px solid #E2E8F0; }
+    .rp-info { min-width: 0; }
+    .rp-info .rp-lbl  { font-size: .56rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: #94A3B8; white-space: nowrap; }
+    .rp-info .rp-name { font-size: .78rem; font-weight: 700; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp-info .rp-name.active { color: #1E3A8A; }
+
+    /* ══════════════════════════════════════════════════════
+       HERO — single column, clean centered layout
+    ══════════════════════════════════════════════════════ */
+    .reg-hero {
+      background: linear-gradient(135deg,#0F172A 0%,#1E3A8A 52%,#1D4ED8 100%);
+      padding: 48px 5% 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rh-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 0);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .rh-orb {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle,rgba(96,165,250,.12) 0%,transparent 70%);
+      right: -120px; top: -150px;
+      pointer-events: none;
+    }
+    .rh-orb2 {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle,rgba(14,165,233,.1) 0%,transparent 70%);
+      left: -60px; bottom: -80px;
+      pointer-events: none;
+    }
+    .rh-inner {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .rh-bc {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: .72rem; color: rgba(255,255,255,.45);
+      margin-bottom: 20px;
+    }
+    .rh-bc a { color: rgba(255,255,255,.45); transition: color .2s; }
+    .rh-bc a:hover { color: rgba(255,255,255,.85); }
+    .rh-bc svg { width: 11px; height: 11px; }
+    .rh-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.3);
+      color: #4ADE80; font-size: .65rem; font-weight: 800;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .rh-live { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 6px #4ADE80; animation: blink 1.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
+    .reg-hero h1 {
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: clamp(1.6rem,3.5vw,2.6rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.1; letter-spacing: -.04em;
+      margin-bottom: 12px;
+    }
+    .reg-hero h1 span { color: #60A5FA; }
+    .rh-desc {
+      font-size: .88rem; color: rgba(255,255,255,.6);
+      line-height: 1.8; margin-bottom: 30px;
+    }
+
+    /* Payment info pills strip */
+    .rh-pills {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .rh-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px; padding: 10px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .rh-pill-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .rh-pill-icon.green { background: linear-gradient(135deg,#059669,#10B981); }
+    .rh-pill-icon.blue  { background: linear-gradient(135deg,#1E3A8A,#3B82F6); }
+    .rh-pill-icon.amber { background: linear-gradient(135deg,#D97706,#F59E0B); }
+    .rh-pill-icon svg { width: 13px; height: 13px; stroke: #fff; fill: none; }
+    .rh-pill-text {}
+    .rh-pill-label { display: block; font-size: .58rem; font-weight: 700; color: rgba(255,255,255,.45); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 1px; }
+    .rh-pill-value { display: block; font-family: 'Plus Jakarta Sans',sans-serif; font-size: .82rem; font-weight: 800; color: #fff; }
+    .rh-pill-value.green { color: #4ADE80; }
+
+    /* Screenshot thumbnail in pills */
+    .rh-ss-pill {
+      display: none;
+      align-items: center; gap: 8px;
+      background: rgba(74,222,128,.1);
+      border: 1px solid rgba(74,222,128,.3);
+      border-radius: 12px; padding: 8px 14px;
+    }
+    .rh-ss-pill.show { display: flex; }
+    .rh-ss-thumb { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; border: 1.5px solid rgba(74,222,128,.4); }
+    .rh-ss-pill span { font-size: .76rem; font-weight: 700; color: #4ADE80; }
+
+    /* ══════════════════════════════════════════════════════
+       DUAL-FORM REQUIRED NOTICE
+    ══════════════════════════════════════════════════════ */
+    .both-notice {
+      max-width: 1400px; margin: 0 auto; padding: 24px 4% 0;
+    }
+    .bn-inner {
+      background: linear-gradient(135deg,#1E3A8A,#2563EB);
+      border-radius: 16px; padding: 18px 24px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .bn-icon {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bn-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; }
+    .bn-text { flex: 1; }
+    .bn-text strong { display: block; font-family: 'Plus Jakarta Sans',sans-serif; font-size: .95rem; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .bn-text p { font-size: .8rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+    .bn-chips { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+    .bn-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.9); font-size: .74rem; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px;
+    }
+    .bn-chip svg { width: 12px; height: 12px; }
+
+    /* ══════════════════════════════════════════════════════
+       MAIN TWO-COLUMN LAYOUT
+    ══════════════════════════════════════════════════════ */
+    .reg-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 4% 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       SHARED FORM CARD SHELL
+    ══════════════════════════════════════════════════════ */
+    .form-shell {
+      background: #fff;
+      border-radius: 22px;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: 0 4px 20px rgba(30,64,175,.07), 0 1px 4px rgba(0,0,0,.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Sticky heading for each card */
+    .fs-head {
+      position: sticky;
+      top: calc(68px + 57px); /* navbar + progress bar */
+      z-index: 10;
+      padding: 20px 26px;
+      border-bottom: 1.5px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fs-head.blue  { background: linear-gradient(135deg,#0F172A,#1E3A8A,#2563EB); }
+    .fs-head.green { background: linear-gradient(135deg,#064E3B,#059669,#10B981); }
+    .fs-head-left { position: relative; z-index: 2; }
+    .fs-head-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.85); font-size: .6rem; font-weight: 800;
+      letter-spacing: 1.4px; text-transform: uppercase;
+      padding: 3px 11px; border-radius: 999px; margin-bottom: 9px;
+    }
+    .fs-head h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 1rem; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .fs-head p  { font-size: .74rem; color: rgba(255,255,255,.65); }
+    .fs-step-badge {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      border-radius: 12px; padding: 8px 14px; text-align: center; flex-shrink: 0;
+    }
+    .fs-step-badge .sbn { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1; }
+    .fs-step-badge .sbl { font-size: .58rem; font-weight: 700; color: rgba(255,255,255,.6); letter-spacing: .8px; text-transform: uppercase; }
+
+    /* Done overlay on card */
+    .fs-done-bar {
+      display: none;
+      background: #ECFDF5; border-bottom: 1.5px solid #86EFAC;
+      padding: 12px 20px;
+      align-items: center; gap: 10px;
+      font-size: .82rem; font-weight: 700; color: #059669;
+    }
+    .fs-done-bar.show { display: flex; }
+    .fs-done-bar svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════════════════════
+       LEFT — WEBSITE REGISTRATION FORM
+    ══════════════════════════════════════════════════════ */
+    .web-form-body {
+      padding: 24px 26px;
+      flex: 1;
+    }
+    .wf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .wf-group { margin-bottom: 16px; }
+    .wf-label {
+      display: block; font-size: .72rem; font-weight: 700; color: #374151;
+      margin-bottom: 6px; letter-spacing: .3px;
+    }
+    .wf-label .req { color: #EF4444; margin-left: 2px; }
+    .wf-input, .wf-select {
+      width: 100%;
+      padding: 11px 14px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-family: 'Inter',sans-serif;
+      font-size: .84rem;
+      color: #0F172A;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      -webkit-appearance: none;
+    }
+    .wf-input:focus, .wf-select:focus {
+      border-color: #3B82F6;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+    .wf-input.error { border-color: #EF4444; background: #FEF2F2; }
+    .wf-select { cursor: pointer; }
+    .wf-error { font-size: .7rem; font-weight: 600; color: #EF4444; margin-top: 4px; display: none; }
+    .wf-error.show { display: block; }
+    .wf-hint {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: #EFF6FF; border: 1.5px solid #BFDBFE;
+      border-radius: 10px; padding: 11px 14px;
+      font-size: .76rem; color: #1E3A8A; line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .wf-hint svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+    .wf-submit {
+      width: 100%;
+      padding: 15px 20px;
+      background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+      color: #fff; border: none; border-radius: 12px;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: .96rem; font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: all .25s;
+      box-shadow: 0 4px 16px rgba(30,64,175,.35);
+      letter-spacing: .2px;
+    }
+    .wf-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,64,175,.45); }
+    .wf-submit:disabled { background: #94A3B8; box-shadow: none; transform: none; cursor: not-allowed; }
+    .wf-submit svg { width: 16px; height: 16px; }
+
+    /* Sending / sent states */
+    .wf-sending {
+      display: none; text-align: center; padding: 36px 20px;
+    }
+    .wf-sending.show { display: block; }
+    .wf-sending-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 3px solid #BFDBFE; border-top-color: #3B82F6;
+      animation: spin .8s linear infinite; margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .wf-sending p { font-size: .88rem; font-weight: 600; color: #334155; }
+    .wf-sending span { font-size: .74rem; color: #94A3B8; display: block; margin-top: 4px; }
+
+    .wf-success {
+      display: none; padding: 24px;
+    }
+    .wf-success.show { display: block; }
+    .wf-success-inner {
+      background: #ECFDF5; border: 1.5px solid #86EFAC;
+      border-radius: 14px; padding: 20px;
+    }
+    .wf-success-inner .ws-icon { font-size: 2rem; margin-bottom: 8px; }
+    .wf-success-inner h4 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: .96rem; font-weight: 900; color: #059669; margin-bottom: 6px; }
+    .ws-rows { display: flex; flex-direction: column; gap: 7px; margin: 14px 0; }
+    .ws-row {
+      display: flex; align-items: center; gap: 9px;
+      background: #D1FAE5; border-radius: 9px; padding: 9px 13px;
+      font-size: .78rem; font-weight: 700; color: #065F46;
+    }
+    .ws-row svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .ws-txn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #D1FAE5; border: 1px solid #86EFAC;
+      border-radius: 8px; padding: 5px 12px;
+      font-size: .72rem; font-weight: 800; color: #065F46;
+    }
+    .ws-verify-note {
+      margin-top: 14px; padding: 11px 13px;
+      background: #FFFBEB; border: 1.5px solid #FDE68A;
+      border-radius: 10px; font-size: .76rem; line-height: 1.6;
+      color: #92400E;
+    }
+    .btn-resend-wa {
+      width: 100%; margin-top: 10px; padding: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: #fff; border: 1.5px solid #25D366; color: #16803C;
+      border-radius: 9px; font-size: .8rem; font-weight: 800;
+      font-family: inherit; cursor: pointer; transition: background .2s;
+    }
+    .btn-resend-wa:hover { background: #ECFDF5; }
+
+    /* ══════════════════════════════════════════════════════
+       RIGHT — GOOGLE FORM EMBED
+    ══════════════════════════════════════════════════════ */
+    .gf-body {
+      flex: 1;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .gf-loading {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: #F8FAFC; z-index: 3;
+      transition: opacity .4s;
+    }
+    .gf-loading.hidden { opacity: 0; pointer-events: none; }
+    .gf-ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid #DCFCE7; border-top-color: #22C55E;
+      animation: spin .8s linear infinite;
+    }
+    .gf-loading p { font-size: .84rem; font-weight: 600; color: #64748B; }
+
+    /* Placeholder (remove once Google Form URL is added) */
+    .gf-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 560px;
+      padding: 40px 28px;
+      text-align: center;
+      gap: 18px;
+      background: #F8FAFC;
+    }
+    .gfp-icon {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: linear-gradient(135deg,#064E3B,#059669);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(5,150,105,.3);
+    }
+    .gfp-icon svg { width: 32px; height: 32px; stroke: #fff; fill: none; }
+    .gfp-title { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 1.2rem; font-weight: 900; color: #0F172A; }
+    .gfp-desc { font-size: .84rem; color: #64748B; max-width: 340px; line-height: 1.75; }
+    .gfp-steps { width: 100%; max-width: 380px; text-align: left; display: flex; flex-direction: column; gap: 9px; }
+    .gfp-step {
+      display: flex; align-items: center; gap: 11px;
+      background: #fff; border: 1.5px solid #E2E8F0;
+      border-radius: 11px; padding: 11px 14px;
+    }
+    .gfp-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg,#064E3B,#059669);
+      color: #fff; font-family: 'Plus Jakarta Sans',sans-serif;
+      font-weight: 900; font-size: .75rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .gfp-step p { font-size: .8rem; font-weight: 600; color: #334155; }
+    .gfp-notice {
+      background: #FFF7ED; border: 1.5px solid #FED7AA;
+      border-radius: 11px; padding: 13px 16px; max-width: 380px;
+      font-size: .76rem; color: #92400E; line-height: 1.65; text-align: left;
+    }
+    .gfp-notice strong { display: block; margin-bottom: 2px; }
+    code { background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; font-size: .74rem; }
+
+    /* Actual iframe */
+    .gform-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 700px;
+      border: none;
+      display: block;
+    }
+
+    /* "I've submitted" button */
+    .gf-done-btn-wrap {
+      padding: 20px 26px;
+      border-top: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      text-align: center;
+    }
+    .gf-done-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 28px;
+      background: linear-gradient(135deg,#059669,#10B981);
+      color: #fff; border: none; border-radius: 11px;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: .9rem; font-weight: 800;
+      cursor: pointer; transition: all .25s;
+      box-shadow: 0 4px 14px rgba(5,150,105,.35);
+    }
+    .gf-done-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(5,150,105,.45); }
+    .gf-done-btn:disabled { background: #94A3B8; box-shadow: none; transform: none; cursor: not-allowed; }
+    .gf-done-btn svg { width: 16px; height: 16px; }
+    .gf-done-note { font-size: .72rem; color: #94A3B8; margin-top: 9px; }
+
+    /* ══════════════════════════════════════════════════════
+       COMPLETION CHECKLIST (below the two forms)
+    ══════════════════════════════════════════════════════ */
+    .completion-row {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 4% 28px;
+    }
+    .cr-inner {
+      background: #fff;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .cr-label { font-family: 'Plus Jakarta Sans',sans-serif; font-size: .9rem; font-weight: 800; color: #334155; flex-shrink: 0; }
+    .cr-checks { display: flex; gap: 14px; flex: 1; flex-wrap: wrap; }
+    .cr-check {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 16px;
+      background: #F8FAFC; border: 1.5px solid #E2E8F0;
+      border-radius: 10px; font-size: .82rem; font-weight: 700; color: #64748B;
+      transition: all .3s;
+    }
+    .cr-check.done {
+      background: #ECFDF5; border-color: #86EFAC; color: #059669;
+    }
+    .cr-check .cc-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all .3s;
+    }
+    .cr-check.done .cc-dot {
+      background: #059669; border-color: #059669;
+    }
+    .cr-check.done .cc-dot::after { content: '✓'; color: #fff; font-size: .6rem; font-weight: 900; }
+    .cr-finish {
+      padding: 11px 24px;
+      background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+      color: #fff; border: none; border-radius: 10px;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: .86rem; font-weight: 800;
+      cursor: pointer; transition: all .25s;
+      box-shadow: 0 3px 12px rgba(30,64,175,.35);
+      display: none; white-space: nowrap;
+    }
+    .cr-finish.show { display: block; }
+    .cr-finish:hover { transform: translateY(-1px); }
+
+    /* ══════════════════════════════════════════════════════
+       FINAL CONFIRMATION
+    ══════════════════════════════════════════════════════ */
+    .final-wrap {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 4% 72px;
+      display: none;
+    }
+    .final-wrap.show { display: block; }
+    .final-card {
+      background: #fff; border: 1.5px solid #E2E8F0;
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(30,64,175,.08);
+    }
+    .fc-head {
+      background: linear-gradient(135deg,#059669,#10B981);
+      padding: 40px 32px; text-align: center;
+    }
+    .fc-head .fc-emoji { font-size: 3.5rem; display: block; margin-bottom: 12px; }
+    .fc-head h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 1.6rem; font-weight: 900; color: #fff; margin-bottom: 8px; }
+    .fc-head p { font-size: .88rem; color: rgba(255,255,255,.8); }
+    .fc-body { padding: 36px; }
+    .fc-wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+    .fc-wa-card { background: #ECFDF5; border: 1.5px solid #86EFAC; border-radius: 14px; padding: 18px; }
+    .fc-wa-card .wicon { font-size: 1.5rem; margin-bottom: 8px; }
+    .fc-wa-card h4 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: .9rem; font-weight: 900; color: #059669; margin-bottom: 5px; }
+    .fc-wa-card p { font-size: .78rem; color: #166534; line-height: 1.65; }
+    .fc-steps { display: flex; flex-direction: column; gap: 11px; margin-bottom: 24px; }
+    .fc-step {
+      display: flex; align-items: center; gap: 12px;
+      background: #F8FAFC; border: 1.5px solid #E2E8F0;
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .fc-si {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .fc-si svg { width: 15px; height: 15px; stroke: #fff; fill: none; }
+    .fc-st strong { display: block; font-size: .85rem; font-weight: 700; color: #0F172A; margin-bottom: 2px; }
+    .fc-st span   { font-size: .74rem; color: #64748B; }
+    .fc-contact {
+      background: #EFF6FF; border: 1.5px solid #BFDBFE;
+      border-radius: 13px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .fc-contact svg { width: 24px; height: 24px; color: #1E3A8A; flex-shrink: 0; }
+    .fc-contact p { font-size: .82rem; color: #1E3A8A; line-height: 1.65; }
+    .fc-contact p strong { display: block; font-size: .9rem; margin-bottom: 3px; }
+
+    /* ══════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .reg-main { gap: 20px; }
+    }
+    @media (max-width: 900px) {
+      .rh-inner { text-align: left; }
+      .rh-bc { justify-content: flex-start; }
+      .rh-pills { justify-content: flex-start; }
+      .reg-main { grid-template-columns: 1fr; gap: 20px; }
+      .gf-body { min-height: 520px; }
+      .gform-iframe { min-height: 600px; }
+      .fc-wa-grid { grid-template-columns: 1fr; }
+      .fc-body { padding: 22px; }
+      .cr-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+    @media (max-width: 640px) {
+      .reg-hero { padding: 30px 4% 36px; }
+      .reg-hero h1 { font-size: 1.5rem; }
+      .bn-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .bn-chips { width: 100%; }
+      .rp-inner { gap: 0; }
+      .rp-step::after { width: 14px; right: -7px; }
+      .rp-lbl { display: none; }
+      .fs-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .fs-step-badge { display: none; }
+      .web-form-body { padding: 18px 16px; }
+      .wf-row { grid-template-columns: 1fr; }
+      .gf-done-btn-wrap { padding: 16px; }
+      .both-notice { padding: 16px 4% 0; }
+      .cr-checks { flex-direction: column; gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .reg-main { padding: 20px 3.5% 56px; }
+      .completion-row { padding: 0 3.5% 20px; }
+      .final-wrap { padding: 0 3.5% 56px; }
+      .fs-head { padding: 16px 14px; }
+      .web-form-body { padding: 14px 12px; }
+      .rh-pills { gap: 8px; }
+      .rh-pill { padding: 8px 12px; }
+    }
+
+    /* Dark mode */
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(59,130,246,.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 10%, rgba(99,102,241,.12) 0%, transparent 50%),
+        linear-gradient(160deg, #0F172A 0%, #111827 40%, #0D1520 100%);
+    }
+    [data-theme="dark"] .form-shell { background: #1E293B; border-color: #334155; }
+    [data-theme="dark"] .wf-input, [data-theme="dark"] .wf-select { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+    [data-theme="dark"] .wf-label { color: #CBD5E1; }
+    [data-theme="dark"] .wf-hint { background: #1E3A8A22; border-color: #1E3A8A; }
+    [data-theme="dark"] .card-feat { color: #CBD5E1; }
+    [data-theme="dark"] .card-feat:hover { background: #1E293B; }
+    [data-theme="dark"] .cr-inner { background: #1E293B; border-color: #334155; }
+    [data-theme="dark"] .cr-check { background: #0F172A; border-color: #334155; color: #94A3B8; }
+    [data-theme="dark"] .cr-check.done { background: #064E3B; border-color: #059669; color: #4ADE80; }
+    [data-theme="dark"] .fs-step-badge { background: rgba(255,255,255,.08); }
+  </style>
+</head>
+<body id="registrationPage">
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">
+      <img src="https://res.cloudinary.com/diancfp03/image/upload/v1781592060/Copilot_20260616_121045_yri1yc.png" alt="TAXILA School Logo"/>
+    </div>
+    <div class="nav-brand-text">
+      <strong>TAXILA</strong>
+      <span>EXCELLENCE IN EDUCATION</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#programs">Programs</a>
+    <a href="parental-session.html">Parental Session</a>
+    <a href="entrance-exam.html">Entrance Exam</a>
+  </div>
+  <div class="nav-right">
+    <button class="dark-toggle" id="darkToggle" aria-label="Toggle theme">
+      <span class="dt-sun">☀️</span><span class="dt-moon">🌙</span>
+    </button>
+    <button class="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav-overlay" role="dialog" aria-modal="true">
+  <button class="mobile-nav-close" aria-label="Close">&#10005;</button>
+  <a href="index.html">Home</a>
+  <a href="entrance-exam.html">Entrance Exam</a>
+  <a href="parental-session.html">Parental Session</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- Spacer for fixed navbar -->
+<div class="nav-spacer"></div>
+
+<!-- ═══════════ STEP PROGRESS BAR ═══════════ -->
+<div class="reg-prog">
+  <div class="rp-inner">
+    <div class="rp-step">
+      <div class="rp-dot done">✓</div>
+      <div class="rp-info">
+        <div class="rp-lbl">Step 1</div>
+        <div class="rp-name">Payment Done</div>
+      </div>
+    </div>
+    <div class="rp-connector"></div>
+    <div class="rp-step">
+      <div class="rp-dot done">✓</div>
+      <div class="rp-info">
+        <div class="rp-lbl">Step 2</div>
+        <div class="rp-name">Screenshot Uploaded</div>
+      </div>
+    </div>
+    <div class="rp-connector"></div>
+    <div class="rp-step">
+      <div class="rp-dot active" id="stepDot3">3</div>
+      <div class="rp-info">
+        <div class="rp-lbl">Step 3</div>
+        <div class="rp-name active" id="stepName3">Fill Both Forms</div>
+      </div>
+    </div>
+    <div class="rp-connector"></div>
+    <div class="rp-step">
+      <div class="rp-dot idle" id="stepDot4">4</div>
+      <div class="rp-info">
+        <div class="rp-lbl">Step 4</div>
+        <div class="rp-name" id="stepName4">WhatsApp Confirmation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="reg-hero">
+  <div class="rh-pattern"></div>
+  <div class="rh-orb"></div>
+  <div class="rh-orb2"></div>
+  <div class="rh-inner">
+    <nav class="rh-bc">
+      <a href="index.html">Home</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="entrance-exam.html">Entrance Exam</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Registration</span>
+    </nav>
+
+    <div class="rh-tag"><span class="rh-live"></span> Payment Verified — Fill Both Forms Below</div>
+
+    <h1>Complete Your<br><span>Registration</span></h1>
+
+    <p class="rh-desc">
+      Your payment is confirmed. Fill <strong style="color:#fff">both forms below</strong> —
+      the Website Form sends your WhatsApp confirmation, the Google Form stores your details in the school's records.
+    </p>
+
+    <!-- Payment info pills (replaces the old side-box) -->
+    <div class="rh-pills">
+      <div class="rh-pill">
+        <div class="rh-pill-icon blue">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="rh-pill-text">
+          <span class="rh-pill-label">Transaction ID</span>
+          <span class="rh-pill-value" id="heroTxn">Loading…</span>
+        </div>
+      </div>
+      <div class="rh-pill">
+        <div class="rh-pill-icon green">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="rh-pill-text">
+          <span class="rh-pill-label">Amount Paid</span>
+          <span class="rh-pill-value green">₹500.00</span>
+        </div>
+      </div>
+      <div class="rh-pill">
+        <div class="rh-pill-icon amber">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="rh-pill-text">
+          <span class="rh-pill-label">Screenshot</span>
+          <span class="rh-pill-value green">✓ Uploaded</span>
+        </div>
+      </div>
+      <!-- Screenshot thumbnail pill (shown if screenshot available) -->
+      <div class="rh-ss-pill" id="heroSS">
+        <img class="rh-ss-thumb" id="heroSSImg" src="" alt="Payment Screenshot"/>
+        <span>Payment Screenshot</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BOTH REQUIRED NOTICE ═══════════ -->
+<div class="both-notice">
+  <div class="bn-inner">
+    <div class="bn-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <div class="bn-text">
+      <strong>Both forms are mandatory — please fill them in order</strong>
+      <p>Fill the Website Form first (left) to receive your WhatsApp confirmation, then complete the Google Form (right) so the school has your records in their spreadsheet.</p>
+    </div>
+    <div class="bn-chips">
+      <div class="bn-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        WhatsApp via Website Form
+      </div>
+      <div class="bn-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Records via Google Form
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN — TWO FORMS SIDE BY SIDE ═══════════ -->
+<div class="reg-main">
+
+  <!-- ─── LEFT: WEBSITE FORM ─── -->
+  <div class="form-shell" id="webFormShell">
+    <!-- Done bar (shown after submit) -->
+    <div class="fs-done-bar" id="webFormDoneBar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+      Website Form submitted — WhatsApp sent ✓
+    </div>
+    <!-- Header -->
+    <div class="fs-head blue">
+      <div class="fs-head-left">
+        <div class="fs-head-tag">📋 Step 1 of 2 · Required</div>
+        <h2>Website Registration Form</h2>
+        <p>Fills WhatsApp confirmation for you and the school</p>
+      </div>
+      <div class="fs-step-badge"><div class="sbn">①</div><div class="sbl">Fill First</div></div>
+    </div>
+
+    <!-- Form body -->
+    <div class="web-form-body" id="webFormBody">
+      <div class="wf-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Fill this form first. Your WhatsApp number here is used to send you the exam confirmation and hall ticket.
+      </div>
+
+      <form id="websiteRegForm" novalidate>
+        <div class="wf-row">
+          <div class="wf-group">
+            <label class="wf-label">Student's Full Name <span class="req">*</span></label>
+            <input type="text" name="studentName" class="wf-input" placeholder="As per school records" required/>
+            <div class="wf-error">Please enter student's name</div>
+          </div>
+          <div class="wf-group">
+            <label class="wf-label">Date of Birth <span class="req">*</span></label>
+            <input type="date" name="dob" class="wf-input" required/>
+            <div class="wf-error">Please select date of birth</div>
+          </div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-group">
+            <label class="wf-label">Applying for Class <span class="req">*</span></label>
+            <select name="applyingClass" class="wf-select" required>
+              <option value="">Select Class</option>
+              <option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option>
+            </select>
+            <div class="wf-error">Please select a class</div>
+          </div>
+          <div class="wf-group">
+            <label class="wf-label">Previous Year % <span class="req">*</span></label>
+            <input type="number" name="percentage" class="wf-input" placeholder="e.g. 85" min="0" max="100" required/>
+            <div class="wf-error">Please enter percentage</div>
+          </div>
+        </div>
+
+        <div class="wf-group">
+          <label class="wf-label">Current School Name <span class="req">*</span></label>
+          <input type="text" name="currentSchool" class="wf-input" placeholder="Name of school currently attending" required/>
+          <div class="wf-error">Please enter school name</div>
+        </div>
+
+        <div class="wf-group">
+          <label class="wf-label">Parent / Guardian Name <span class="req">*</span></label>
+          <input type="text" name="parentName" class="wf-input" placeholder="Father's or Mother's name" required/>
+          <div class="wf-error">Please enter parent name</div>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-group">
+            <label class="wf-label">WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" name="phone" class="wf-input" placeholder="10-digit mobile" maxlength="10" data-type="phone" required/>
+            <div class="wf-error">Enter valid 10-digit number</div>
+          </div>
+          <div class="wf-group">
+            <label class="wf-label">Email Address <span class="req">*</span></label>
+            <input type="email" name="email" class="wf-input" placeholder="parent@email.com" required/>
+            <div class="wf-error">Enter valid email address</div>
+          </div>
+        </div>
+
+        <div class="wf-group">
+          <label class="wf-label">Preferred Exam Date <span class="req">*</span></label>
+          <select name="preferredDate" class="wf-select" required>
+            <option value="">Select exam date</option>
+            <option>July 20, 2025 (Class VI &amp; VII)</option>
+            <option>July 27, 2025 (Class VIII &amp; IX)</option>
+            <option>August 3, 2025 (Class X)</option>
+          </select>
+          <div class="wf-error">Please select exam date</div>
+        </div>
+
+        <div class="wf-group">
+          <label class="wf-label">Medical Condition / Special Needs</label>
+          <input type="text" name="medical" class="wf-input" placeholder="Optional — leave blank if none"/>
+        </div>
+
+        <button type="submit" class="wf-submit" id="btnWebFormSubmit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Submit &amp; Send WhatsApp Confirmation
+        </button>
+      </form>
+    </div>
+
+    <!-- Sending state -->
+    <div class="wf-sending" id="webFormSending">
+      <div class="wf-sending-ring"></div>
+      <p>Preparing your registration...</p>
+      <span>Checking details &amp; payment reference</span>
+    </div>
+
+    <!-- Success state -->
+    <div class="wf-success" id="webFormSuccess">
+      <div class="wf-success-inner">
+        <div class="ws-icon">✅</div>
+        <h4>Details Saved — Pending Verification</h4>
+        <div class="ws-rows">
+          <div class="ws-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Registration &amp; payment reference recorded
+          </div>
+          <div class="ws-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            WhatsApp opened on number: <strong id="confirmedPhone" style="margin-left:4px">—</strong>
+          </div>
+        </div>
+        <div class="ws-txn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+          TXN: <span id="successTxnId">—</span>
+        </div>
+        <div class="ws-verify-note">
+          ⚠️ <strong>One step left:</strong> a WhatsApp chat with TAXILA School admissions just opened in a new tab with your details pre-filled. Please tap <strong>Send</strong>, then attach your payment screenshot as the next message. Your seat is confirmed only after the admissions team manually verifies the transaction.
+        </div>
+        <button type="button" class="btn-resend-wa" id="btnResendWa">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+          Didn&rsquo;t open? Resend via WhatsApp
+        </button>
+        <p style="font-size:.78rem;color:#166534;margin-top:12px;line-height:1.65">
+          Now please fill the <strong>Google Form</strong> on the right side to complete your registration.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT: GOOGLE FORM ─── -->
+  <div class="form-shell" id="gFormShell">
+    <!-- Done bar -->
+    <div class="fs-done-bar" id="gFormDoneBar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+      Google Form submitted — School records updated ✓
+    </div>
+    <!-- Header -->
+    <div class="fs-head green">
+      <div class="fs-head-left">
+        <div class="fs-head-tag">📊 Step 2 of 2 · Required</div>
+        <h2>Google Form — School Records</h2>
+        <p>Saves your details to the school's official spreadsheet</p>
+      </div>
+      <div class="fs-step-badge"><div class="sbn">②</div><div class="sbl">Fill Second</div></div>
+    </div>
+
+    <!-- Google Form embed area -->
+    <div class="gf-body" id="gfBody">
+
+      <!-- Loading spinner (hidden once iframe loads) -->
+      <div class="gf-loading" id="gfLoading">
+        <div class="gf-ring"></div>
+        <p>Loading Google Form...</p>
+      </div>
+
+      <!--
+      ════════════════════════════════════════════════════
+      TO ACTIVATE: Replace GOOGLE_FORM_URL_HERE with your
+      Google Form embed URL, then delete the placeholder
+      div below this comment block.
+
+      How to get your URL:
+        1. Open Google Form → Click Send
+        2. Click the < > (Embed) icon
+        3. Copy the src="..." URL
+        4. Paste it below replacing GOOGLE_FORM_URL_HERE
+        5. Delete the gf-placeholder div
+      ════════════════════════════════════════════════════
+      -->
+
+      <!--
+      <iframe
+        id="googleFormIframe"
+        class="gform-iframe"
+        src="GOOGLE_FORM_URL_HERE"
+        title="TAXILA School Registration Form"
+        onload="onGFormLoad()"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0">
+      </iframe>
+      -->
+
+      <!-- PLACEHOLDER — delete once iframe is activated -->
+      <div class="gf-placeholder" id="gfPlaceholder">
+        <div class="gfp-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="gfp-title">Google Form — Coming Soon</div>
+        <p class="gfp-desc">The school's Google Form will appear here. Once added, students fill it directly on this page.</p>
+        <div class="gfp-steps">
+          <div class="gfp-step"><div class="gfp-num">1</div><p>School creates the Google Form and shares the link</p></div>
+          <div class="gfp-step"><div class="gfp-num">2</div><p>Developer replaces <code>GOOGLE_FORM_URL_HERE</code> in registration.html</p></div>
+          <div class="gfp-step"><div class="gfp-num">3</div><p>Students fill it here — responses go directly to school's Google Sheet</p></div>
+        </div>
+        <div class="gfp-notice">
+          <strong>⚠️ Developer Note:</strong>
+          Uncomment the &lt;iframe&gt; block in registration.html, replace <code>GOOGLE_FORM_URL_HERE</code>, then delete this placeholder div.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- "I've submitted the Google Form" button -->
+    <div class="gf-done-btn-wrap" id="gfDoneBtnWrap">
+      <button class="gf-done-btn" id="btnGFormDone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        I've Submitted the Google Form
+      </button>
+      <div class="gf-done-note">Click this after successfully submitting the form above</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════ COMPLETION CHECKLIST ═══════════ -->
+<div class="completion-row">
+  <div class="cr-inner">
+    <div class="cr-label">Registration Progress</div>
+    <div class="cr-checks">
+      <div class="cr-check done">
+        <div class="cc-dot"></div>
+        Payment ₹500 Paid
+      </div>
+      <div class="cr-check done">
+        <div class="cc-dot"></div>
+        Screenshot Uploaded
+      </div>
+      <div class="cr-check" id="checkWebForm">
+        <div class="cc-dot"></div>
+        Website Form Filled
+      </div>
+      <div class="cr-check" id="checkGForm">
+        <div class="cc-dot"></div>
+        Google Form Submitted
+      </div>
+    </div>
+    <button class="cr-finish" id="btnFinish">
+      🎉 View Final Confirmation
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════ FINAL CONFIRMATION ═══════════ -->
+<div class="final-wrap" id="finalWrap">
+  <div class="final-card">
+    <div class="fc-head">
+      <span class="fc-emoji">🎊</span>
+      <h2>Registration Complete!</h2>
+      <p>Both forms submitted. WhatsApp confirmations have been sent.</p>
+    </div>
+    <div class="fc-body">
+      <div class="fc-wa-grid">
+        <div class="fc-wa-card">
+          <div class="wicon">📩</div>
+          <h4>School Notified</h4>
+          <p>TAXILA Admissions team received your registration + payment screenshot on WhatsApp.</p>
+        </div>
+        <div class="fc-wa-card">
+          <div class="wicon">📱</div>
+          <h4>Your WhatsApp</h4>
+          <p>Confirmation with all registration details sent to your WhatsApp number.</p>
+        </div>
+      </div>
+      <div class="fc-steps">
+        <div class="fc-step">
+          <div class="fc-si"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="fc-st"><strong>Payment Screenshot Verified</strong><span>Recorded by admissions team</span></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-si"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="fc-st"><strong>Both Forms Submitted</strong><span>Website form + Google Form — both complete</span></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-si"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="fc-st"><strong>Hall Ticket — 3 Days Before Exam</strong><span>Sent to your WhatsApp automatically</span></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-si"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="fc-st"><strong>Exam Day</strong><span>Bring Hall Ticket + School ID · Report by 8:30 AM at TAXILA Campus</span></div>
+        </div>
+      </div>
+      <div class="fc-contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72"/></svg>
+        <p><strong>Need help? Contact Admissions</strong>
+        📞 +91 79897 70033 &nbsp;·&nbsp; 📧 admissions@taxilaschool.edu.in<br>
+        Monday–Saturday · 9 AM – 5 PM</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <strong>TAXILA SCHOOL</strong>
+      <p>Committed to excellence in education since 2000.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pages</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="entrance-exam.html">Entrance Exam</a></li>
+        <li><a href="parental-session.html">Parental Session</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19"/></svg>
+        +91 79897 70033
+      </div>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        admissions@taxilaschool.edu.in
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TAXILA School. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-tooltip">Chat with Admissions</span>
+  <button class="wa-float-btn" aria-label="WhatsApp" onclick="window.open('https://wa.me/919199924999?text=Hi%2C+I+need+help+with+my+registration','_blank')">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </button>
+</div>
+
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<div class="toast-wrap"></div>
+
+<script src="js/payment.js"></script>
+<script>
+(function () {
+  /* ── THEME ── */
+  const root = document.documentElement;
+  root.setAttribute('data-theme', localStorage.getItem('taxila-theme') || 'light');
+  document.getElementById('darkToggle')?.addEventListener('click', () => {
+    const n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    localStorage.setItem('taxila-theme', n);
+  });
+
+  /* ── READ SESSION ── */
+  const params = new URLSearchParams(window.location.search);
+  const txnId  = params.get('txn') || 'DEMO-TXN';
+  const regType= params.get('type') || 'exam';
+
+  document.getElementById('heroTxn').textContent = txnId.length > 16 ? txnId.slice(0,16)+'…' : txnId;
+
+  try {
+    const ss = sessionStorage.getItem('taxila_screenshot');
+    if (ss) {
+      document.getElementById('heroSSImg').src = ss;
+      document.getElementById('heroSS').classList.add('show');
+    }
+    const txnData = JSON.parse(sessionStorage.getItem('taxila_txn') || '{}');
+    window._currentTransaction = Object.keys(txnData).length ? txnData : { transactionId: txnId };
+  } catch(e) {
+    window._currentTransaction = { transactionId: txnId };
+  }
+
+  /* ── STATE TRACKING ── */
+  let webFormDone = false;
+  let gFormDone   = false;
+
+  function checkBothDone() {
+    if (webFormDone && gFormDone) {
+      document.getElementById('btnFinish').classList.add('show');
+    }
+  }
+
+  /* ── WEBSITE FORM SUBMIT ── */
+  const websiteForm = document.getElementById('websiteRegForm');
+  websiteForm?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    /* Validate */
+    let valid = true;
+    this.querySelectorAll('[required]').forEach(f => {
+      const err = f.parentElement.querySelector('.wf-error');
+      const val = f.value.trim();
+      if (!val) {
+        f.classList.add('error'); if(err) err.classList.add('show'); valid = false;
+      } else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        f.classList.add('error'); if(err) err.classList.add('show'); valid = false;
+      } else if (f.dataset.type === 'phone' && !/^[6-9]\d{9}$/.test(val.replace(/\D/g,''))) {
+        f.classList.add('error'); if(err) err.classList.add('show'); valid = false;
+      } else {
+        f.classList.remove('error'); if(err) err.classList.remove('show');
+      }
+    });
+    if (!valid) { showToast('Please fill all required fields correctly.','warning'); return; }
+
+    const data = Object.fromEntries(new FormData(this).entries());
+    data.transactionId = (window._currentTransaction?.transactionId || txnId || '').trim();
+    data.amountPaid    = '500';
+
+    /* ── Transaction ID sanity check ── */
+    if (!data.transactionId || data.transactionId.length < 6 || /^DEMO/i.test(data.transactionId)) {
+      showToast('Missing or invalid payment Transaction ID. Please pay again from the previous step.', 'error', 5000);
+      return;
+    }
+
+    /* ── Duplicate transaction-ID guard (per-device) ── */
+    let usedTxns = [];
+    try { usedTxns = JSON.parse(localStorage.getItem('taxila_used_txns') || '[]'); } catch(e) {}
+    if (usedTxns.includes(data.transactionId)) {
+      showToast('This Transaction ID has already been used for a registration on this device. Contact admissions if this is a mistake.', 'error', 6000);
+      return;
+    }
+
+    document.getElementById('webFormBody').style.display = 'none';
+    document.getElementById('webFormSending').classList.add('show');
+
+    /* Best-effort: try the WhatsApp Cloud API (requires real Meta credentials in payment.js — silently no-ops if not configured) */
+    let screenshotMediaId = null;
+    try {
+      const ss = sessionStorage.getItem('taxila_screenshot');
+      if (ss && typeof WhatsAppAPI !== 'undefined') {
+        const blob = await (await fetch(ss)).blob();
+        const file = new File([blob], 'payment-screenshot.jpg', { type: blob.type });
+        const up   = await WhatsAppAPI.uploadMedia(file);
+        if (up.success) screenshotMediaId = up.mediaId;
+      }
+    } catch(err) { /* media upload optional */ }
+
+    if (typeof WhatsAppAPI !== 'undefined') {
+      try {
+        await WhatsAppAPI.sendRegistrationAlert(regType, {
+          studentName: data.studentName, dob: data.dob,
+          applyingClass: data.applyingClass, currentSchool: data.currentSchool,
+          parentName: data.parentName, phone: data.phone, email: data.email,
+          examDate: data.preferredDate, examType: 'Written + Interview',
+          transactionId: data.transactionId, amountPaid: data.amountPaid,
+          screenshotMediaId
+        });
+        await WhatsAppAPI.sendUserConfirmation({
+          studentName: data.studentName, parentName: data.parentName,
+          phone: data.phone, applyingClass: data.applyingClass,
+          preferredDate: data.preferredDate,
+          transactionId: data.transactionId, amountPaid: data.amountPaid
+        });
+      } catch(err) { /* Cloud API not configured yet — fall through to manual WhatsApp link below */ }
+    }
+
+    /* ── GUARANTEED delivery path: open a pre-filled WhatsApp chat to admissions ── */
+    function buildAdminWaText() {
+      return `📝 *TAXILA SCHOOL — NEW ${regType === 'exam' ? 'ENTRANCE EXAM' : 'PARENTAL SESSION'} REGISTRATION*\n\n` +
+        `👤 Student: ${data.studentName}\n` +
+        `🏫 Applying For: Class ${data.applyingClass}\n` +
+        `📍 Current School: ${data.currentSchool || '-'}\n\n` +
+        `👨‍👩‍👧 Parent: ${data.parentName}\n` +
+        `📞 Mobile: ${data.phone}\n` +
+        `📧 Email: ${data.email}\n\n` +
+        `💳 Amount Paid: ₹${data.amountPaid}\n` +
+        `🆔 Transaction ID: ${data.transactionId}\n` +
+        `⚠️ Status: PENDING VERIFICATION (screenshot to follow as next message)\n\n` +
+        `🏫 Sent from TAXILA School website`;
+    }
+    function openAdminWaChat() {
+      const waUrl = `https://wa.me/919199924999?text=${encodeURIComponent(buildAdminWaText())}`;
+      window.open(waUrl, '_blank');
+    }
+    openAdminWaChat();
+    document.getElementById('btnResendWa').onclick = openAdminWaChat;
+
+    /* Mark this transaction ID as used on this device */
+    usedTxns.push(data.transactionId);
+    try { localStorage.setItem('taxila_used_txns', JSON.stringify(usedTxns)); } catch(e) {}
+
+    setTimeout(() => {
+      document.getElementById('webFormSending').classList.remove('show');
+      document.getElementById('webFormSuccess').classList.add('show');
+      document.getElementById('confirmedPhone').textContent = data.phone;
+      document.getElementById('successTxnId').textContent  = data.transactionId;
+      document.getElementById('webFormDoneBar').classList.add('show');
+      document.getElementById('checkWebForm').classList.add('done');
+      webFormDone = true;
+      checkBothDone();
+      showToast('Details saved — complete the WhatsApp message that just opened to notify admissions.','success', 6000);
+
+      /* Scroll hint to Google Form */
+      setTimeout(() => {
+        document.getElementById('gFormShell')?.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      }, 1200);
+    }, 1400);
+  });
+
+  /* Clear error on input */
+  document.querySelectorAll('.wf-input, .wf-select').forEach(f => {
+    f.addEventListener('input', () => {
+      f.classList.remove('error');
+      f.parentElement.querySelector('.wf-error')?.classList.remove('show');
+    });
+  });
+
+  /* ── GOOGLE FORM LOAD ── */
+  window.onGFormLoad = function() {
+    document.getElementById('gfLoading')?.classList.add('hidden');
+  };
+
+  /* ── GOOGLE FORM "I'VE SUBMITTED" ── */
+  document.getElementById('btnGFormDone')?.addEventListener('click', function() {
+    if (!webFormDone) {
+      showToast('Please fill and submit the Website Form first (left side).','warning', 4000);
+      document.getElementById('webFormShell')?.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      return;
+    }
+    this.disabled = true;
+    this.innerHTML = '✓ Google Form Marked as Submitted';
+    document.getElementById('gFormDoneBar').classList.add('show');
+    document.getElementById('checkGForm').classList.add('done');
+    document.getElementById('gfDoneBtnWrap').style.display = 'none';
+    gFormDone = true;
+    checkBothDone();
+    showToast('Google Form confirmed! Registration is now complete.','success', 5000);
+  });
+
+  /* ── FINISH BUTTON ── */
+  document.getElementById('btnFinish')?.addEventListener('click', () => {
+    /* Mark steps done */
+    const d3 = document.getElementById('stepDot3');
+    const d4 = document.getElementById('stepDot4');
+    if (d3) { d3.classList.remove('active'); d3.classList.add('done'); d3.textContent = '✓'; }
+    if (d4) { d4.classList.remove('idle');   d4.classList.add('done'); d4.textContent = '✓'; }
+    document.getElementById('stepName4')?.classList.add('active');
+
+    document.getElementById('finalWrap').classList.add('show');
+    setTimeout(() => document.getElementById('finalWrap')?.scrollIntoView({ behavior:'smooth', block:'start' }), 200);
+  });
+
+  /* ── TOAST ── */
+  window.showToast = function(msg, type='info', dur=3500) {
+    const wrap = document.querySelector('.toast-wrap');
+    if (!wrap) return;
+    const t = document.createElement('div');
+    t.className = `toast toast-${type}`;
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(),400); }, dur);
+  };
+
+  /* ── NAV ── */
+  const hamburger = document.querySelector('.hamburger');
+  const overlay   = document.querySelector('.mobile-nav-overlay');
+  hamburger?.addEventListener('click', () => overlay?.classList.add('open'));
+  document.querySelector('.mobile-nav-close')?.addEventListener('click', () => overlay?.classList.remove('open'));
+
+  /* ── BACK TO TOP ── */
+  const btt = document.querySelector('.back-to-top');
+  if (btt) {
+    window.addEventListener('scroll', () => btt.classList.toggle('visible', scrollY > 400), { passive:true });
+    btt.addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
+  }
+})();
+</script>
+</body>
+</html>
