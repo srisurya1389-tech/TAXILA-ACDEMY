@@ -1,25 +1,16 @@
 /* ============================================================
    TAXILA SCHOOL — PAYMENT & WHATSAPP AUTOMATION
-   PhonePe Integration + WhatsApp Business API
+   Razorpay Integration + WhatsApp Business API
    ============================================================ */
 
 /* ============================================================
    CONFIGURATION
-   Replace these values with your actual credentials
    ============================================================ */
 const TAXILA_CONFIG = {
-  // PhonePe Merchant Credentials
-  phonepe: {
-    merchantId:    'YOUR_MERCHANT_ID',        // From PhonePe merchant dashboard
-    saltKey:       'YOUR_SALT_KEY',           // From PhonePe merchant dashboard
-    saltIndex:     1,                          // Salt key index (usually 1)
-    env:           'PRODUCTION',               // 'UAT' for testing, 'PRODUCTION' for live
-    // UAT endpoint:    https://api-preprod.phonepe.com/apis/hermes
-    // PROD endpoint:   https://api.phonepe.com/apis/hermes
-    apiEndpoint:   'https://api.phonepe.com/apis/hermes/pg/v1/pay',
-    redirectUrl:   window.location.origin + '/payment-success.html',
-    callbackUrl:   'https://yourserver.com/api/phonepe-webhook', // Your backend
-    mobileNumber:  '',  // Pre-fill customer mobile if available
+  // Deployed backend URL (see /server) — fill this in once you deploy it.
+  // Leave as-is for local dev if you run the backend on the same origin.
+  api: {
+    baseUrl: 'http://localhost:4001',
   },
 
   // WhatsApp Business API (Meta Cloud API)
@@ -41,82 +32,113 @@ const TAXILA_CONFIG = {
 };
 
 /* ============================================================
-   PHONEPE PAYMENT GATEWAY
+   RAZORPAY PAYMENT GATEWAY
    ============================================================ */
-const PhonePeGateway = {
+const RazorpayGateway = {
 
   /**
-   * Initiates a PhonePe payment.
-   * In a real app, the payload creation & SHA256 hash
-   * must be done on your BACKEND (Node.js / Python / PHP etc.)
-   * to protect your saltKey. This shows the client-side flow.
-   *
-   * @param {object} options - { amount (paise), orderId, customerName, customerPhone, customerEmail, purpose }
-   * @param {function} onSuccess - callback when payment verified
-   * @param {function} onFailure - callback on failure
+   * Creates an order on our backend (which talks to Razorpay's Orders API).
+   * The backend looks up the amount server-side from `purpose` — we never
+   * send an amount from the client, so it can't be tampered with.
    */
-  initiatePayment(options, onSuccess, onFailure) {
-    const { amount, orderId, customerName, customerPhone, customerEmail, purpose } = options;
+  async createOrder(purpose) {
+    const res = await fetch(`${TAXILA_CONFIG.api.baseUrl}/api/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ purpose })
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Could not create order');
+    return data;
+  },
 
-    showLoader('Connecting to PhonePe...');
+  /**
+   * Sends the Razorpay Checkout response to our backend for mandatory
+   * HMAC-SHA256 signature verification. Never trust a payment as "done"
+   * based on the client-side handler alone.
+   */
+  async verifyPayment(payload) {
+    const res = await fetch(`${TAXILA_CONFIG.api.baseUrl}/api/verify-payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  },
 
-    /*
-     * PRODUCTION FLOW (requires backend):
-     * ─────────────────────────────────────
-     * 1. POST to YOUR backend endpoint with { amount, orderId, customerPhone }
-     * 2. Backend creates payload, signs with SHA256, calls PhonePe API
-     * 3. Backend returns { redirectUrl } from PhonePe
-     * 4. Redirect user: window.location.href = redirectUrl
-     * 5. PhonePe sends webhook to your backend callbackUrl
-     * 6. Backend verifies & triggers WhatsApp message
-     *
-     * Example backend call:
-     * fetch('/api/create-payment', {
-     *   method: 'POST',
-     *   headers: { 'Content-Type': 'application/json' },
-     *   body: JSON.stringify({ amount, orderId, customerPhone, customerName, purpose })
-     * })
-     * .then(r => r.json())
-     * .then(data => { window.location.href = data.redirectUrl; })
-     */
+  /**
+   * Creates an order, then opens the Razorpay Checkout widget.
+   * @param {object} options - { purpose: 'exam'|'parental', label, prefill, onSuccess, onFailure }
+   */
+  async openCheckout({ purpose, label, prefill = {}, onSuccess, onFailure }) {
+    if (typeof Razorpay === 'undefined') {
+      showToast('Payment gateway failed to load. Check your internet connection and retry.', 'error', 5000);
+      onFailure && onFailure();
+      return;
+    }
 
-    // ─── DEMO / SIMULATION (remove in production) ───────────
-    setTimeout(() => {
+    showLoader('Creating secure order...');
+    let order;
+    try {
+      order = await this.createOrder(purpose);
+    } catch (err) {
       hideLoader();
+      showToast('Could not start payment: ' + err.message, 'error', 5000);
+      onFailure && onFailure();
+      return;
+    }
+    hideLoader();
 
-      // Open the payment modal for demo
-      const modal = document.querySelector('#paymentModal');
-      if (modal) {
-        const amtEl = document.querySelector('#modal-amount');
-        const ordEl = document.querySelector('#modal-order');
-        if (amtEl) amtEl.textContent = '₹' + (amount / 100).toFixed(2);
-        if (ordEl) ordEl.textContent = orderId;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
+    const rzp = new Razorpay({
+      key:         order.key_id,
+      amount:      order.amount,
+      currency:    order.currency,
+      order_id:    order.order_id,
+      name:        TAXILA_CONFIG.school.name,
+      description: label,
+      prefill,
+      theme: { color: '#1E40AF' },
+
+      handler: async (response) => {
+        showLoader('Verifying payment...');
+        let verify;
+        try {
+          verify = await this.verifyPayment({
+            razorpay_order_id:   response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature:  response.razorpay_signature,
+          });
+        } catch (err) {
+          verify = { success: false };
+        }
+        hideLoader();
+
+        if (verify.success) {
+          onSuccess && onSuccess({
+            orderId:   response.razorpay_order_id,
+            paymentId: response.razorpay_payment_id,
+            signature: response.razorpay_signature,
+          });
+        } else {
+          showToast('Payment verification failed. If money was deducted, contact admissions with your payment ID: ' + response.razorpay_payment_id, 'error', 8000);
+          onFailure && onFailure();
+        }
+      },
+
+      modal: {
+        ondismiss: () => {
+          showToast('Payment cancelled.', 'warning', 3000);
+          onFailure && onFailure();
+        }
       }
+    });
 
-      // Store callbacks for use when user clicks confirm in modal
-      window._payCallbacks = window._paymentCallbacks = { onSuccess, onFailure, options };
-    }, 1200);
-    // ─── END DEMO ─────────────────────────────────────────────
-  },
+    rzp.on('payment.failed', (resp) => {
+      showToast('Payment failed: ' + (resp.error?.description || 'Please try again.'), 'error', 6000);
+      onFailure && onFailure();
+    });
 
-  /**
-   * Verify payment status — called after PhonePe redirects back.
-   * In production, always verify on backend, never frontend.
-   */
-  verifyPayment(transactionId) {
-    return fetch(`/api/verify-payment/${transactionId}`)
-      .then(r => r.json());
-  },
-
-  /**
-   * Generate a unique order ID.
-   */
-  generateOrderId(prefix = 'TAXILA') {
-    const ts   = Date.now().toString(36).toUpperCase();
-    const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-    return `${prefix}-${ts}-${rand}`;
+    rzp.open();
   }
 };
 
@@ -236,7 +258,7 @@ Your child's entrance exam registration has been successfully completed.
 🏫 Applying For:  Class ${applyingClass}
 📅 Exam Date:     ${preferredDate}
 💳 Amount Paid:   ₹${amountPaid}
-🆔 Transaction:   ${transactionId}
+🆔 Payment ID:    ${transactionId}
 
 📌 *Next Steps:*
 1️⃣ You will receive the *Hall Ticket* on this number 3 days before the exam
@@ -255,7 +277,7 @@ Your child's entrance exam registration has been successfully completed.
    * Send a structured registration message to the WhatsApp group/number.
    */
   async sendRegistrationAlert(type, registrationData) {
-    const { to, groupId } = TAXILA_CONFIG.whatsapp;
+    const { groupId } = TAXILA_CONFIG.whatsapp;
     const target = groupId;
 
     const isExam   = type === 'exam';
@@ -282,103 +304,17 @@ ${isExam
 ⏰ *Mode:*         Online (Google Meet / Zoom)`
 }
 
-💳 *Payment:*       ✅ PAID + Screenshot Verified
-🆔 *Transaction ID:* ${registrationData.transactionId}
+💳 *Payment:*       ✅ PAID — Razorpay signature verified
+🆔 *Payment ID:*    ${registrationData.transactionId}
 💰 *Amount Paid:*   ₹${registrationData.amountPaid}
 🕐 *Registered At:* ${new Date().toLocaleString('en-IN')}
-📸 *Screenshot:*    ⬆️ Sent as separate image above
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏫 TAXILA SCHOOL ADMISSIONS TEAM`;
 
-    // First send the screenshot image if we have a mediaId
-    if (registrationData.screenshotMediaId) {
-      const caption = `📸 Payment Screenshot — ${registrationData.studentName} | TXN: ${registrationData.transactionId}`;
-      await this.sendImageMessage(target, registrationData.screenshotMediaId, caption);
-    }
     return await this.sendMessage(target, msg);
   }
 };
-
-/* ============================================================
-   PAYMENT MODAL HANDLERS
-   ============================================================ */
-(function () {
-  const modal = document.querySelector('#paymentModal');
-  if (!modal) return;
-
-  // Close modal
-  const closeBtn = modal.querySelector('.modal-close');
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  }
-
-  modal.addEventListener('click', e => {
-    if (e.target === modal) {
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  });
-
-  // Copy UPI ID
-  const copyBtn = modal.querySelector('.btn-copy');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const upiId = modal.querySelector('.upi-row span')?.textContent?.trim();
-      if (upiId && navigator.clipboard) {
-        navigator.clipboard.writeText(upiId);
-        copyBtn.textContent = 'Copied!';
-        showToast('UPI ID copied!', 'success', 2500);
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
-      }
-    });
-  }
-
-  // PhonePe redirect button
-  const redirectBtn = modal.querySelector('.btn-phonepe-open');
-  if (redirectBtn) {
-    redirectBtn.addEventListener('click', () => {
-      showToast('Redirecting to PhonePe app...', 'info');
-      // In production: window.location.href = phonePeUrl; (received from backend)
-      setTimeout(() => {
-        showToast('For demo: use "Simulate Payment" button below', 'warning', 5000);
-      }, 1200);
-    });
-  }
-
-  // ─── MANUAL PAYMENT CONFIRMATION BUTTON ─────────────────────
-  const demoBtn = modal.querySelector('.btn-demo');
-  const txnInput = modal.querySelector('#txnIdInput');
-  if (demoBtn) {
-    demoBtn.addEventListener('click', () => {
-      const transactionId = txnInput ? txnInput.value.trim() : '';
-      if (!transactionId) {
-        showToast('Please enter your UPI Transaction ID before continuing', 'warning', 3500);
-        if (txnInput) txnInput.focus();
-        return;
-      }
-      if (transactionId.length < 6 || !/^[A-Za-z0-9]+$/.test(transactionId)) {
-        showToast('That doesn\'t look like a valid Transaction ID. Check your UPI app and re-enter it.', 'warning', 4000);
-        if (txnInput) txnInput.focus();
-        return;
-      }
-
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-
-      if (window._paymentCallbacks) {
-        window._paymentCallbacks.onSuccess({
-          transactionId: transactionId,
-          orderId:       window._paymentCallbacks.options.orderId,
-          amount:        window._paymentCallbacks.options.amount,
-        });
-      }
-    });
-  }
-})();
 
 /* ============================================================
    ENTRANCE EXAM PAGE FLOW
@@ -386,139 +322,45 @@ ${isExam
 (function () {
   if (!document.querySelector('#examPage')) return;
 
-  const payBtn         = document.querySelector('#btnPayExam');
-  const banner         = document.querySelector('#paySuccessBanner');
-  const screenshotSec  = document.querySelector('#screenshotSection');
-  const screenshotInput= document.querySelector('#screenshotInput');
-  const suDrop         = document.querySelector('#suDrop');
-  const suPreview      = document.querySelector('#suPreview');
-  const suPreviewImg   = document.querySelector('#suPreviewImg');
-  const suChangeBtn    = document.querySelector('#suChangeBtn');
-  const continueBtn    = document.querySelector('#btnContinueAfterScreenshot');
-  const regForm        = document.querySelector('#regFormExam');
-  const sending        = document.querySelector('#waSending');
-  const sent           = document.querySelector('#waSent');
-  const paySection     = document.querySelector('#paySection');
+  const payBtn     = document.querySelector('#btnPayExam');
+  const banner     = document.querySelector('#paySuccessBanner');
+  const paySection = document.querySelector('#paySection');
 
   if (!payBtn) return;
 
-  // ── PAYMENT INITIATE ─────────────────────────────────────
   payBtn.addEventListener('click', () => {
-    const amount  = parseInt(payBtn.dataset.amount) || 50000;
-    const orderId = PhonePeGateway.generateOrderId('EXAM');
-    PhonePeGateway.initiatePayment(
-      { amount, orderId, purpose: 'Entrance Exam Registration' },
-      result => onExamPaySuccess(result),
-      ()     => showToast('Payment failed. Please try again.', 'error')
-    );
+    RazorpayGateway.openCheckout({
+      purpose: 'exam',
+      label:   'Entrance Exam Registration Fee',
+      onSuccess: onExamPaySuccess,
+      onFailure: () => showToast('Payment failed. Please try again.', 'error'),
+    });
   });
 
-  // ── PAYMENT SUCCESS ───────────────────────────────────────
   function onExamPaySuccess(result) {
-    showLoader('Verifying payment...');
+    updateSteps(2);
+    if (banner) {
+      banner.classList.add('show');
+      const txnEl = banner.querySelector('.txn-id');
+      if (txnEl) txnEl.textContent = result.paymentId;
+    }
+    document.querySelectorAll('.lock-v2').forEach(wrap => {
+      const content = wrap.querySelector('.lock-v2-content');
+      if (content) content.style.filter = 'none';
+      wrap.querySelector('.lock-v2-shield')?.remove();
+    });
+    if (paySection) paySection.style.display = 'none';
+
+    window._currentTransaction = result;
+    try {
+      sessionStorage.setItem('taxila_txn', JSON.stringify(result));
+      sessionStorage.setItem('taxila_type', 'exam');
+    } catch (storageErr) { /* sessionStorage unavailable — registration page falls back to URL params */ }
+
+    showToast('Payment verified! Redirecting to registration...', 'success', 3000);
     setTimeout(() => {
-      hideLoader();
-      updateSteps(2);
-      if (banner) {
-        banner.classList.add('show');
-        banner.querySelector('.txn-id').textContent = result.transactionId;
-      }
-      // Unlock locked content sections
-      document.querySelectorAll('.lock-v2').forEach(wrap => {
-        const content = wrap.querySelector('.lock-v2-content');
-        if (content) content.style.filter = 'none';
-        wrap.querySelector('.lock-v2-shield')?.remove();
-      });
-      // Hide pay section, show screenshot upload
-      if (paySection) paySection.style.display = 'none';
-      if (screenshotSec) screenshotSec.classList.add('show');
-      window._currentTransaction = result;
-      showToast('Payment verified! Please upload your payment screenshot.', 'success', 5000);
-      setTimeout(() => screenshotSec?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 400);
-    }, 1500);
-  }
-
-  // ── SCREENSHOT UPLOAD HANDLERS ────────────────────────────
-  if (screenshotInput) {
-    screenshotInput.addEventListener('change', handleScreenshotFile);
-  }
-
-  // Drag & drop
-  if (suDrop) {
-    suDrop.addEventListener('dragover', e => { e.preventDefault(); suDrop.classList.add('drag-over'); });
-    suDrop.addEventListener('dragleave', () => suDrop.classList.remove('drag-over'));
-    suDrop.addEventListener('drop', e => {
-      e.preventDefault();
-      suDrop.classList.remove('drag-over');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) processScreenshotFile(file);
-    });
-  }
-
-  if (suChangeBtn) {
-    suChangeBtn.addEventListener('click', () => {
-      screenshotInput.value = '';
-      suPreview.classList.remove('show');
-      suDrop.style.display = '';
-      if (continueBtn) continueBtn.disabled = true;
-      window._screenshotFile = null;
-    });
-  }
-
-  function handleScreenshotFile(e) {
-    const file = e.target.files?.[0];
-    if (file) processScreenshotFile(file);
-  }
-
-  function processScreenshotFile(file) {
-    if (!file.type.startsWith('image/')) {
-      showToast('Please upload an image file (JPG / PNG / WebP)', 'error');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('Image size must be under 5 MB', 'error');
-      return;
-    }
-    window._screenshotFile = file;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      if (suPreviewImg) suPreviewImg.src = ev.target.result;
-      if (suPreview) suPreview.classList.add('show');
-      if (suDrop) suDrop.style.display = 'none';
-      if (continueBtn) continueBtn.disabled = false;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  // ── CONTINUE AFTER SCREENSHOT — redirect to registration page ──
-  if (continueBtn) {
-    continueBtn.addEventListener('click', () => {
-      if (!window._screenshotFile) {
-        showToast('Please upload your payment screenshot first', 'error');
-        return;
-      }
-      continueBtn.disabled = true;
-      continueBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Saving &amp; Redirecting...';
-
-      // Save screenshot + transaction to sessionStorage for the registration page
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          sessionStorage.setItem('taxila_screenshot', ev.target.result);
-          sessionStorage.setItem('taxila_txn', JSON.stringify(window._currentTransaction || {}));
-          sessionStorage.setItem('taxila_type', 'exam');
-        } catch (storageErr) {
-          console.warn('sessionStorage full, continuing without screenshot preview');
-        }
-        const txnId = window._currentTransaction?.transactionId || 'DEMO';
-        window.location.href = `registration.html?txn=${encodeURIComponent(txnId)}&type=exam`;
-      };
-      reader.onerror = () => {
-        const txnId = window._currentTransaction?.transactionId || 'DEMO';
-        window.location.href = `registration.html?txn=${encodeURIComponent(txnId)}&type=exam`;
-      };
-      reader.readAsDataURL(window._screenshotFile);
-    });
+      window.location.href = `registration.html?txn=${encodeURIComponent(result.paymentId)}&order=${encodeURIComponent(result.orderId)}&type=exam`;
+    }, 1200);
   }
 })();
 
@@ -528,109 +370,41 @@ ${isExam
 (function () {
   if (!document.querySelector('#parentPage')) return;
 
-  const payBtn         = document.querySelector('#btnPayParent');
-  const banner         = document.querySelector('#paySuccessBannerParent');
-  const regForm        = document.querySelector('#regFormParent');
-  const sending        = document.querySelector('#waSendingParent');
-  const sent           = document.querySelector('#waSentParent');
-  const paySection     = document.querySelector('#paySectionParent');
-  const screenshotSec  = document.querySelector('#screenshotSectionParent');
-  const screenshotInput= document.querySelector('#screenshotInputParent');
-  const suDrop         = document.querySelector('#suDropParent');
-  const suPreview      = document.querySelector('#suPreviewParent');
-  const suPreviewImg   = document.querySelector('#suPreviewImgParent');
-  const suChangeBtn    = document.querySelector('#suChangeBtnParent');
-  const continueBtn    = document.querySelector('#btnContinueAfterScreenshotParent');
+  const payBtn     = document.querySelector('#btnPayParent');
+  const banner     = document.querySelector('#paySuccessBannerParent');
+  const regForm    = document.querySelector('#regFormParent');
+  const sending    = document.querySelector('#waSendingParent');
+  const sent       = document.querySelector('#waSentParent');
+  const paySection = document.querySelector('#paySectionParent');
 
   if (!payBtn) return;
 
   payBtn.addEventListener('click', () => {
-    const amount  = parseInt(payBtn.dataset.amount) || 20000;
-    const orderId = PhonePeGateway.generateOrderId('PRNT');
-    PhonePeGateway.initiatePayment(
-      { amount, orderId, purpose: 'Sunday Parental Session' },
-      result => onParentPaySuccess(result),
-      ()     => showToast('Payment failed. Please try again.', 'error')
-    );
+    RazorpayGateway.openCheckout({
+      purpose: 'parental',
+      label:   'Parental Guidance Session Fee',
+      onSuccess: onParentPaySuccess,
+      onFailure: () => showToast('Payment failed. Please try again.', 'error'),
+    });
   });
 
   function onParentPaySuccess(result) {
-    showLoader('Verifying payment...');
-    setTimeout(() => {
-      hideLoader();
-      updateSteps(2);
-      if (banner) { banner.classList.add('show'); banner.querySelector('.txn-id').textContent = result.transactionId; }
-      document.querySelectorAll('.lock-v2').forEach(wrap => {
-        wrap.querySelector('.lock-v2-content')?.style.setProperty('filter', 'none');
-        wrap.querySelector('.lock-v2-shield')?.remove();
-      });
-      if (paySection) paySection.style.display = 'none';
-      if (screenshotSec) screenshotSec.classList.add('show');
-      window._currentTransaction = result;
-      showToast('Payment recorded! Please upload your payment screenshot.', 'success', 5000);
-      setTimeout(() => screenshotSec?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 400);
-    }, 1500);
-  }
-
-  // ── SCREENSHOT UPLOAD HANDLERS ────────────────────────────
-  if (screenshotInput) screenshotInput.addEventListener('change', handleScreenshotFile);
-
-  if (suDrop) {
-    suDrop.addEventListener('dragover', e => { e.preventDefault(); suDrop.classList.add('drag-over'); });
-    suDrop.addEventListener('dragleave', () => suDrop.classList.remove('drag-over'));
-    suDrop.addEventListener('drop', e => {
-      e.preventDefault();
-      suDrop.classList.remove('drag-over');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) processScreenshotFile(file);
-    });
-  }
-
-  if (suChangeBtn) {
-    suChangeBtn.addEventListener('click', () => {
-      screenshotInput.value = '';
-      suPreview.classList.remove('show');
-      suDrop.style.display = '';
-      if (continueBtn) continueBtn.disabled = true;
-      window._screenshotFileParent = null;
-    });
-  }
-
-  function handleScreenshotFile(e) {
-    const file = e.target.files?.[0];
-    if (file) processScreenshotFile(file);
-  }
-
-  function processScreenshotFile(file) {
-    if (!file.type.startsWith('image/')) {
-      showToast('Please upload an image file (JPG / PNG / WebP)', 'error');
-      return;
+    updateSteps(2);
+    if (banner) {
+      banner.classList.add('show');
+      const txnEl = banner.querySelector('.txn-id');
+      if (txnEl) txnEl.textContent = result.paymentId;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      showToast('Image size must be under 5 MB', 'error');
-      return;
-    }
-    window._screenshotFileParent = file;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      if (suPreviewImg) suPreviewImg.src = ev.target.result;
-      if (suPreview) suPreview.classList.add('show');
-      if (suDrop) suDrop.style.display = 'none';
-      if (continueBtn) continueBtn.disabled = false;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  if (continueBtn) {
-    continueBtn.addEventListener('click', () => {
-      if (!window._screenshotFileParent) {
-        showToast('Please upload your payment screenshot first', 'error');
-        return;
-      }
-      if (screenshotSec) screenshotSec.classList.remove('show');
-      if (regForm) regForm.classList.add('show');
-      setTimeout(() => regForm?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 200);
+    document.querySelectorAll('.lock-v2').forEach(wrap => {
+      wrap.querySelector('.lock-v2-content')?.style.setProperty('filter', 'none');
+      wrap.querySelector('.lock-v2-shield')?.remove();
     });
+    if (paySection) paySection.style.display = 'none';
+
+    window._currentTransaction = result;
+    if (regForm) regForm.classList.add('show');
+    showToast('Payment verified! Please complete your details below.', 'success', 4000);
+    setTimeout(() => regForm?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
   }
 
   if (regForm) {
@@ -638,61 +412,66 @@ ${isExam
       e.preventDefault();
       if (!validateForm(this)) return;
 
+      const txn = window._currentTransaction;
+      if (!txn || !txn.orderId || !txn.paymentId) {
+        showToast('Missing verified payment. Please pay again.', 'error', 5000);
+        return;
+      }
+
       const data = Object.fromEntries(new FormData(this).entries());
-      data.transactionId = (window._currentTransaction?.transactionId || '').trim();
+      data.transactionId = txn.paymentId;
       data.amountPaid    = '200';
 
-      if (!data.transactionId || data.transactionId.length < 6) {
-        showToast('Missing payment Transaction ID. Please pay again.', 'error', 5000);
-        return;
-      }
-
-      let usedTxns = [];
-      try { usedTxns = JSON.parse(localStorage.getItem('taxila_used_txns') || '[]'); } catch (e) {}
-      if (usedTxns.includes(data.transactionId)) {
-        showToast('This Transaction ID has already been used for a booking on this device. Contact admissions if this is a mistake.', 'error', 6000);
-        return;
-      }
-
       showLoader('Saving your registration...');
-      setTimeout(async () => {
-        hideLoader();
-        updateSteps(3);
-        regForm.style.display = 'none';
-        if (sending) sending.classList.add('show');
+      try {
+        await fetch(`${TAXILA_CONFIG.api.baseUrl}/api/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: txn.orderId,
+            studentName:       data.studentName,
+            parentName:        data.parentName,
+            phone:             data.phone,
+            email:             data.email,
+            applyingClass:     data.childClass,
+            currentSchool:     data.currentSchool,
+            sessionDate:       data.sessionDate,
+          })
+        });
+      } catch (err) { /* registration record is best-effort; the order itself is already verified in the DB */ }
+      hideLoader();
 
-        try {
-          await WhatsAppAPI.sendRegistrationAlert('parental', {
-            studentName: data.studentName || data.parentName, dob: data.dob || 'N/A',
-            applyingClass: data.childClass || 'N/A', currentSchool: data.currentSchool || 'N/A',
-            parentName: data.parentName, phone: data.phone, email: data.email,
-            sessionDate: data.sessionDate, transactionId: data.transactionId, amountPaid: data.amountPaid,
-          });
-        } catch (err) { /* Cloud API not configured yet — guaranteed wa.me link below covers delivery */ }
+      updateSteps(3);
+      regForm.style.display = 'none';
+      if (sending) sending.classList.add('show');
 
-        const waText = `📝 *TAXILA SCHOOL — NEW PARENTAL SESSION REGISTRATION*\n\n` +
-          `👤 Child: ${data.studentName}\n` +
-          `🏫 Class: ${data.childClass}\n` +
-          `📍 Current School: ${data.currentSchool || '-'}\n\n` +
-          `👨‍👩‍👧 Parent: ${data.parentName}\n` +
-          `📞 Mobile: ${data.phone}\n` +
-          `📧 Email: ${data.email}\n` +
-          `📅 Session: ${data.sessionDate}\n\n` +
-          `💳 Amount Paid: ₹${data.amountPaid}\n` +
-          `🆔 Transaction ID: ${data.transactionId}\n` +
-          `⚠️ Status: PENDING VERIFICATION (screenshot to follow as next message)\n\n` +
-          `🏫 Sent from TAXILA School website`;
-        window.open(`https://wa.me/919199924999?text=${encodeURIComponent(waText)}`, '_blank');
+      try {
+        await WhatsAppAPI.sendRegistrationAlert('parental', {
+          studentName: data.studentName || data.parentName, dob: data.dob || 'N/A',
+          applyingClass: data.childClass || 'N/A', currentSchool: data.currentSchool || 'N/A',
+          parentName: data.parentName, phone: data.phone, email: data.email,
+          sessionDate: data.sessionDate, transactionId: data.transactionId, amountPaid: data.amountPaid,
+        });
+      } catch (err) { /* Cloud API not configured yet — guaranteed wa.me link below covers delivery */ }
 
-        usedTxns.push(data.transactionId);
-        try { localStorage.setItem('taxila_used_txns', JSON.stringify(usedTxns)); } catch (e) {}
+      const waText = `📝 *TAXILA SCHOOL — NEW PARENTAL SESSION REGISTRATION*\n\n` +
+        `👤 Child: ${data.studentName}\n` +
+        `🏫 Class: ${data.childClass}\n` +
+        `📍 Current School: ${data.currentSchool || '-'}\n\n` +
+        `👨‍👩‍👧 Parent: ${data.parentName}\n` +
+        `📞 Mobile: ${data.phone}\n` +
+        `📧 Email: ${data.email}\n` +
+        `📅 Session: ${data.sessionDate}\n\n` +
+        `💳 Amount Paid: ₹${data.amountPaid} (Razorpay verified ✅)\n` +
+        `🆔 Payment ID: ${data.transactionId}\n\n` +
+        `🏫 Sent from TAXILA School website`;
+      window.open(`https://wa.me/919199924999?text=${encodeURIComponent(waText)}`, '_blank');
 
-        setTimeout(() => {
-          if (sending) sending.classList.remove('show');
-          if (sent)    sent.classList.add('show');
-          showToast('Details saved — complete the WhatsApp message that just opened to notify admissions.', 'success', 6000);
-        }, 1200);
-      }, 1000);
+      setTimeout(() => {
+        if (sending) sending.classList.remove('show');
+        if (sent)    sent.classList.add('show');
+        showToast('Registration confirmed — payment already verified!', 'success', 6000);
+      }, 1200);
     });
   }
 })();

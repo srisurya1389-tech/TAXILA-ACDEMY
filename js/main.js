@@ -322,53 +322,6 @@ window.hideLoader = function () {
   document.querySelector('.page-loader')?.classList.remove('active');
 };
 
-/* ── Modal ─────────────────────────────────────────────────── */
-(function () {
-  const modal = document.querySelector('#paymentModal');
-  if (!modal) return;
-
-  const close = () => {
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
-  };
-
-  modal.querySelector('.modal-close')?.addEventListener('click', close);
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
-
-  const copyBtn = modal.querySelector('.btn-copy');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const id = modal.querySelector('.upi-row span')?.textContent?.trim();
-      if (id && navigator.clipboard) {
-        navigator.clipboard.writeText(id);
-        copyBtn.textContent = 'Copied!';
-        showToast('UPI ID copied to clipboard', 'success', 2200);
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
-      }
-    });
-  }
-
-  const demoBtn = modal.querySelector('.btn-demo');
-  if (demoBtn) {
-    demoBtn.addEventListener('click', () => {
-      close();
-      window._payCallbacks?.onSuccess?.({
-        transactionId: 'TXN' + Date.now(),
-        orderId:       window._payCallbacks?.options?.orderId,
-        amount:        window._payCallbacks?.options?.amount,
-      });
-    });
-  }
-
-  const openBtn = modal.querySelector('.btn-phonepe-open');
-  if (openBtn) {
-    openBtn.addEventListener('click', () => {
-      showToast('Redirecting to PhonePe...', 'default');
-      setTimeout(() => showToast('Demo: use "Simulate Payment" button', 'warning', 5000), 1200);
-    });
-  }
-})();
-
 /* ── Form validation ───────────────────────────────────────── */
 window.validateForm = function (form) {
   let ok = true;

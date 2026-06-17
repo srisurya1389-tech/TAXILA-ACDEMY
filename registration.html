@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/style.css?v=4.0"/>
   <style>
     body {
       background-color: var(--page-bg);
@@ -758,7 +758,7 @@
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         </div>
         <div class="rh-pill-text">
-          <span class="rh-pill-label">Transaction ID</span>
+          <span class="rh-pill-label">Payment ID</span>
           <span class="rh-pill-value" id="heroTxn">Loading…</span>
         </div>
       </div>
@@ -773,17 +773,12 @@
       </div>
       <div class="rh-pill">
         <div class="rh-pill-icon amber">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
         </div>
         <div class="rh-pill-text">
-          <span class="rh-pill-label">Screenshot</span>
-          <span class="rh-pill-value green">✓ Uploaded</span>
+          <span class="rh-pill-label">Status</span>
+          <span class="rh-pill-value green">✓ Razorpay Verified</span>
         </div>
-      </div>
-      <!-- Screenshot thumbnail pill (shown if screenshot available) -->
-      <div class="rh-ss-pill" id="heroSS">
-        <img class="rh-ss-thumb" id="heroSSImg" src="" alt="Payment Screenshot"/>
-        <span>Payment Screenshot</span>
       </div>
     </div>
   </div>
@@ -928,11 +923,11 @@
     <div class="wf-success" id="webFormSuccess">
       <div class="wf-success-inner">
         <div class="ws-icon">✅</div>
-        <h4>Details Saved — Pending Verification</h4>
+        <h4>Registration Complete — Payment Verified</h4>
         <div class="ws-rows">
           <div class="ws-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Registration &amp; payment reference recorded
+            Payment cryptographically verified by Razorpay — registration saved
           </div>
           <div class="ws-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -941,10 +936,10 @@
         </div>
         <div class="ws-txn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
-          TXN: <span id="successTxnId">—</span>
+          Payment ID: <span id="successTxnId">—</span>
         </div>
         <div class="ws-verify-note">
-          ⚠️ <strong>One step left:</strong> a WhatsApp chat with TAXILA School admissions just opened in a new tab with your details pre-filled. Please tap <strong>Send</strong>, then attach your payment screenshot as the next message. Your seat is confirmed only after the admissions team manually verifies the transaction.
+          ✅ Your payment was verified instantly and securely — no manual review needed. A WhatsApp chat with TAXILA School admissions just opened in a new tab with your details pre-filled. Please tap <strong>Send</strong> to notify them.
         </div>
         <button type="button" class="btn-resend-wa" id="btnResendWa">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19c-.87-.46-1.68-1-2.41-1.61A20.18 20.18 0 0 1 3.61 12a20.05 20.05 0 0 1-2-8.18A2 2 0 0 1 3.6 1.78h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
@@ -1050,11 +1045,7 @@
     <div class="cr-checks">
       <div class="cr-check done">
         <div class="cc-dot"></div>
-        Payment ₹500 Paid
-      </div>
-      <div class="cr-check done">
-        <div class="cc-dot"></div>
-        Screenshot Uploaded
+        Payment Verified (Razorpay)
       </div>
       <div class="cr-check" id="checkWebForm">
         <div class="cc-dot"></div>
@@ -1095,7 +1086,7 @@
       <div class="fc-steps">
         <div class="fc-step">
           <div class="fc-si"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="fc-st"><strong>Payment Screenshot Verified</strong><span>Recorded by admissions team</span></div>
+          <div class="fc-st"><strong>Payment Verified by Razorpay</strong><span>Signature cryptographically checked — no manual review needed</span></div>
         </div>
         <div class="fc-step">
           <div class="fc-si"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
@@ -1178,22 +1169,18 @@
   });
 
   /* ── READ SESSION ── */
-  const params = new URLSearchParams(window.location.search);
-  const txnId  = params.get('txn') || 'DEMO-TXN';
-  const regType= params.get('type') || 'exam';
+  const params  = new URLSearchParams(window.location.search);
+  const txnId   = params.get('txn') || 'DEMO-TXN';
+  const orderId = params.get('order') || '';
+  const regType = params.get('type') || 'exam';
 
   document.getElementById('heroTxn').textContent = txnId.length > 16 ? txnId.slice(0,16)+'…' : txnId;
 
   try {
-    const ss = sessionStorage.getItem('taxila_screenshot');
-    if (ss) {
-      document.getElementById('heroSSImg').src = ss;
-      document.getElementById('heroSS').classList.add('show');
-    }
     const txnData = JSON.parse(sessionStorage.getItem('taxila_txn') || '{}');
-    window._currentTransaction = Object.keys(txnData).length ? txnData : { transactionId: txnId };
+    window._currentTransaction = Object.keys(txnData).length ? txnData : { paymentId: txnId, orderId };
   } catch(e) {
-    window._currentTransaction = { transactionId: txnId };
+    window._currentTransaction = { paymentId: txnId, orderId };
   }
 
   /* ── STATE TRACKING ── */
@@ -1229,12 +1216,13 @@
     if (!valid) { showToast('Please fill all required fields correctly.','warning'); return; }
 
     const data = Object.fromEntries(new FormData(this).entries());
-    data.transactionId = (window._currentTransaction?.transactionId || txnId || '').trim();
+    data.transactionId = (window._currentTransaction?.paymentId || txnId || '').trim();
+    data.orderId        = window._currentTransaction?.orderId || orderId || '';
     data.amountPaid    = '500';
 
-    /* ── Transaction ID sanity check ── */
+    /* ── Payment ID sanity check ── */
     if (!data.transactionId || data.transactionId.length < 6 || /^DEMO/i.test(data.transactionId)) {
-      showToast('Missing or invalid payment Transaction ID. Please pay again from the previous step.', 'error', 5000);
+      showToast('Missing or invalid verified payment. Please pay again from the previous step.', 'error', 5000);
       return;
     }
 
@@ -1242,24 +1230,32 @@
     let usedTxns = [];
     try { usedTxns = JSON.parse(localStorage.getItem('taxila_used_txns') || '[]'); } catch(e) {}
     if (usedTxns.includes(data.transactionId)) {
-      showToast('This Transaction ID has already been used for a registration on this device. Contact admissions if this is a mistake.', 'error', 6000);
+      showToast('This payment has already been used for a registration on this device. Contact admissions if this is a mistake.', 'error', 6000);
       return;
     }
 
     document.getElementById('webFormBody').style.display = 'none';
     document.getElementById('webFormSending').classList.add('show');
 
-    /* Best-effort: try the WhatsApp Cloud API (requires real Meta credentials in payment.js — silently no-ops if not configured) */
-    let screenshotMediaId = null;
-    try {
-      const ss = sessionStorage.getItem('taxila_screenshot');
-      if (ss && typeof WhatsAppAPI !== 'undefined') {
-        const blob = await (await fetch(ss)).blob();
-        const file = new File([blob], 'payment-screenshot.jpg', { type: blob.type });
-        const up   = await WhatsAppAPI.uploadMedia(file);
-        if (up.success) screenshotMediaId = up.mediaId;
-      }
-    } catch(err) { /* media upload optional */ }
+    /* Save registration details against the already-verified order on our backend */
+    if (data.orderId) {
+      try {
+        await fetch(`${TAXILA_CONFIG.api.baseUrl}/api/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: data.orderId,
+            studentName:       data.studentName,
+            parentName:        data.parentName,
+            phone:             data.phone,
+            email:             data.email,
+            applyingClass:     data.applyingClass,
+            currentSchool:     data.currentSchool,
+            sessionDate:       data.preferredDate,
+          })
+        });
+      } catch (err) { /* registration record is best-effort; the order itself is already verified in the DB */ }
+    }
 
     if (typeof WhatsAppAPI !== 'undefined') {
       try {
@@ -1269,7 +1265,6 @@
           parentName: data.parentName, phone: data.phone, email: data.email,
           examDate: data.preferredDate, examType: 'Written + Interview',
           transactionId: data.transactionId, amountPaid: data.amountPaid,
-          screenshotMediaId
         });
         await WhatsAppAPI.sendUserConfirmation({
           studentName: data.studentName, parentName: data.parentName,
@@ -1289,9 +1284,8 @@
         `👨‍👩‍👧 Parent: ${data.parentName}\n` +
         `📞 Mobile: ${data.phone}\n` +
         `📧 Email: ${data.email}\n\n` +
-        `💳 Amount Paid: ₹${data.amountPaid}\n` +
-        `🆔 Transaction ID: ${data.transactionId}\n` +
-        `⚠️ Status: PENDING VERIFICATION (screenshot to follow as next message)\n\n` +
+        `💳 Amount Paid: ₹${data.amountPaid} (Razorpay verified ✅)\n` +
+        `🆔 Payment ID: ${data.transactionId}\n\n` +
         `🏫 Sent from TAXILA School website`;
     }
     function openAdminWaChat() {
